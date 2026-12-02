@@ -786,7 +786,7 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
   const BX0 = -5200, BY0 = -4100, BX1 = 8950, BY1 = 5250;
   let MAPD = null; try { MAPD = JSON.parse(document.getElementById('mapdata').textContent); } catch (e) { MAPD = null; }
   const decode = (str, q) => !str ? [] : str.split(';').map((l) => { const n = l.split(' '); const pts = new Float32Array(n.length); let x = 0, y = 0; for (let i = 0; i < n.length; i += 2) { x += parseInt(n[i], 36); y += parseInt(n[i + 1], 36); pts[i] = x * q; pts[i + 1] = y * q; } return pts; });
-  let layer = null;
+  let layer = null, FLOW = [];
   function buildLayer() {
     if (!MAPD || !MAPD.c) return;
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -829,6 +829,19 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
       lg.addColorStop(0, 'rgba(0,0,0,0)'); lg.addColorStop(0.09, '#000'); lg.addColorStop(0.91, '#000'); lg.addColorStop(1, 'rgba(0,0,0,0)');
       g.fillStyle = lg; g.fillRect(0, 0, c.width, c.height);
     }
+    // streets the crowd walks along: main and secondary roads that come near the hot spot
+    const flow = [];
+    for (const pts of decode(MAPD.c[0], q).concat(decode(MAPD.c[1], q))) {
+      if (pts.length < 4) continue;
+      const cum = [0]; let near = Infinity;
+      for (let i = 2; i < pts.length; i += 2) { cum.push(cum[cum.length - 1] + Math.hypot(pts[i] - pts[i - 2], pts[i + 1] - pts[i - 1])); near = Math.min(near, Math.hypot(pts[i] - HX, pts[i + 1] - HY)); }
+      const len = cum[cum.length - 1];
+      if (len < 300 || near > 5200) continue;
+      // walk toward the end of the street that is closer to the night
+      const toEnd = Math.hypot(pts[pts.length - 2] - HX, pts[pts.length - 1] - HY) < Math.hypot(pts[0] - HX, pts[1] - HY);
+      flow.push({ pts, cum, len, toEnd });
+    }
+    FLOW = flow;
     layer = c; MAPD = null;
   }
   const HOODS = [['Mitte', 52.52, 13.40], ['Friedrichshain', 52.5155, 13.454], ['Kreuzberg', 52.497, 13.41], ['Neukölln', 52.479, 13.437], ['Prenzlauer Berg', 52.539, 13.424], ['Lichtenberg', 52.515, 13.499], ['Moabit', 52.528, 13.342], ['Treptow', 52.488, 13.47]].map(([n, a, b]) => ({ n, ...toWorld(a, b) }));
@@ -837,6 +850,10 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
     ['Kaltwerk', 52.513, 13.472, 1], ['Halle 9', 52.4985, 13.447, 1], ['Hinterhof 3', 52.5304, 13.4106, 0.6], ['Kellerwerk', 52.48, 13.44, 0.32],
     ['Betonsaal', 52.5105, 13.3866, 0.6], ['Vanta Halle', 52.5072, 13.425, 1], ['Dockside', 52.4925, 13.502, 0.32], ['Rummelsburg', 52.496, 13.489, 0.32],
   ].map(([n, lat, lng, s], i) => ({ n, s, ...toWorld(lat, lng), seed: i * 1.7 }));
+  const HX0 = VENUES[0].x, HY0 = VENUES[0].y;
+  let PARTS = null, lastT = 0;
+  const spawn = (u) => { const f = FLOW[(Math.random() * FLOW.length) | 0]; return { f, d: u * f.len, v: 90 + Math.random() * 120 }; };
+  const at = (f, d) => { if (d < 0 || d > f.len) return null; let i = 1; while (i < f.cum.length && f.cum[i] < d) i++; if (i >= f.cum.length) return null; const k = (d - f.cum[i - 1]) / ((f.cum[i] - f.cum[i - 1]) || 1), j = (i - 1) * 2; return [f.pts[j] + (f.pts[j + 2] - f.pts[j]) * k, f.pts[j + 1] + (f.pts[j + 3] - f.pts[j + 1]) * k]; };
   const cam = { x: VENUES[0].x - 900, y: VENUES[0].y + 200, z: 0.17 };
   let W = 0, H = 0, DPR = 1, mx = 0, my = 0, pmx = 0, pmy = 0;
   function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
@@ -865,6 +882,24 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
     const g = ctx.createRadialGradient(W * 0.6, CY(), 10, W * 0.6, CY(), Math.max(W, H) * 0.7);
     g.addColorStop(0, rgba(0.035)); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     if (layer) { ctx.globalAlpha = 1; const o = toScreen(BX0, BY0); ctx.drawImage(layer, o.x, o.y, (BX1 - BX0) * cam.z, (BY1 - BY0) * cam.z * TILT); ctx.globalAlpha = 1; }
+    if (FLOW.length && !reduced) {
+      // the crowd: dots walking the streets toward the night, warming up as they arrive
+      if (!PARTS) { PARTS = []; const N = small ? 70 : 160; for (let i = 0; i < N; i++) PARTS.push(spawn(Math.random())); }
+      const dt = Math.min(0.05, (now - (lastT || now)) / 1000); lastT = now;
+      ctx.globalCompositeOperation = 'lighter';
+      for (const pa of PARTS) {
+        pa.d += pa.v * dt; if (pa.d > pa.f.len) Object.assign(pa, spawn(0));
+        for (let k = 0; k < 6; k++) {
+          const w = at(pa.f, pa.f.toEnd ? pa.d - k * 55 : pa.f.len - pa.d + k * 55); if (!w) continue;
+          const sp = toScreen(w[0], w[1]); if (sp.x < -4 || sp.x > W + 4 || sp.y < -4 || sp.y > H + 4) continue;
+          const hd = Math.hypot(w[0] - HX0, (w[1] - HY0) * 1.15), h = Math.max(0, 1 - hd / 3600);
+          const al = (k ? 0.35 : 0.95) * (1 - k * 0.15) * Math.min(1, pa.d / 400, (pa.f.len - pa.d) / 400);
+          ctx.fillStyle = h > 0.05 ? `rgba(255,${Math.round(59 + 120 * (1 - h))},${Math.round(31 + 110 * (1 - h))},${al})` : `rgba(239,235,228,${al * 0.8})`;
+          const r = k ? 1.4 : 2.3; ctx.beginPath(); ctx.arc(sp.x, sp.y, r, 0, 7); ctx.fill();
+        }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
     ctx.font = '900 11px "Doto", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(239,235,228,0.18)';
     for (const h of HOODS) { const s = toScreen(h.x, h.y); if (s.x > -60 && s.x < W + 60 && s.y > 0 && s.y < (small ? H * 0.22 : H)) ctx.fillText(h.n.toUpperCase(), s.x, s.y); }
     const drawn = VENUES.map((v) => ({ v, p: toScreen(v.x, v.y) })).sort((a, b) => a.p.y - b.p.y);
