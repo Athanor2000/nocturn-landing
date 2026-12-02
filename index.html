@@ -107,6 +107,14 @@ a { color: inherit; }
 .hero-copy { display: flex; flex-direction: column; gap: 22px; max-width: 560px; min-width: 0; }
 .hero-copy p { margin: 0; font-size: clamp(17px, 1.7vw, 20px); color: var(--sand); }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+/* store badges: the app is not in the stores yet, so they say "soon" and lead to the waitlist */
+.stores { display: flex; flex-wrap: wrap; gap: 10px; }
+.store { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px 0 14px; border-radius: 12px; border: 1px solid rgba(239,235,228,.45); background: #000; color: var(--bone); text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+.store:hover { border-color: var(--accent); transform: translateY(-1px); }
+.store svg { width: 24px; height: 24px; flex: none; }
+.store span { display: flex; flex-direction: column; line-height: 1.05; }
+.store small { font: 900 10px/1.2 var(--led); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); }
+.store b { font: 700 19px/1.05 var(--sans); letter-spacing: -.01em; }
 .coords { position: relative; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(11,10,9,.78); overflow: hidden; }
 .coords::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(239,235,228,.035) 0 1px, transparent 1px 3px); }
 .coords .big { font-size: clamp(22px, 2.6vw, 34px); color: var(--bone); letter-spacing: .02em; }
@@ -362,6 +370,10 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
           <div class="ctas">
             <a class="btn btn-hot" href="https://tally.so/r/X5592Y" target="_blank" rel="noopener">Join the waitlist <span class="arr">→</span></a>
             <a class="btn btn-ghost" href="#join">DJ or club? <span class="arr">↓</span></a>
+          </div>
+          <div class="stores" aria-label="Coming soon to the App Store and Google Play">
+            <a class="store" href="https://tally.so/r/X5592Y" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/></svg><span><small>Soon on the</small><b>App Store</b></span></a>
+            <a class="store" href="https://tally.so/r/X5592Y" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l9.5-8.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 3.5 18.5 11 14.5 12M5 20.5 18.5 13 14.5 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><small>Soon on</small><b>Google Play</b></span></a>
           </div>
         </div>
         <div class="coords led" aria-hidden="true">
