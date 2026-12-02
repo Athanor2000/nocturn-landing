@@ -60,6 +60,17 @@ td.t { font: 600 13px var(--led); color: var(--sand); font-variant-numeric: tabu
     </form>
   </section>
 
+  <section id="setpw" hidden>
+    <h1>Welcome</h1>
+    <p class="led" style="margin:0 0 18px">Choose your password to finish your admin account</p>
+    <form class="login card" id="pwForm">
+      <input type="password" id="pw1" autocomplete="new-password" placeholder="New password (8+ characters)" minlength="8" required aria-label="New password">
+      <input type="password" id="pw2" autocomplete="new-password" placeholder="Repeat the password" minlength="8" required aria-label="Repeat the password">
+      <button type="submit">Save password</button>
+      <p class="msg" id="pwMsg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
   <section id="app" hidden>
     <h1>Waitlist</h1>
     <p class="led" id="who"></p>
@@ -78,6 +89,8 @@ td.t { font: 600 13px var(--led); color: var(--sand); font-variant-numeric: tabu
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 (() => {
+  // Invite / reset links land here with #...type=invite|recovery: ask for a password first.
+  let needPw = /type=(invite|recovery)/.test(location.hash);
   const sb = supabase.createClient('https://mgibrdwinygvcwvkebac.supabase.co', 'sb_publishable_MgGRYGAGfv7zDDP3Fa-64g_JC7SNvwg');
   const $ = (id) => document.getElementById(id);
   let all = [], confirmId = null;
@@ -86,6 +99,8 @@ td.t { font: 600 13px var(--led); color: var(--sand); font-variant-numeric: tabu
 
   async function show() {
     const { data: { session } } = await sb.auth.getSession();
+    if (session && needPw) { $('login').hidden = true; $('app').hidden = true; $('setpw').hidden = false; return; }
+    $('setpw').hidden = true;
     $('login').hidden = !!session; $('app').hidden = !session; $('out').hidden = !session;
     if (session) { $('who').textContent = 'Signed in as ' + session.user.email; await load(); }
   }
@@ -135,6 +150,14 @@ td.t { font: 600 13px var(--led); color: var(--sand); font-variant-numeric: tabu
     const { error } = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
     if (error) { $('loginMsg').textContent = error.message; $('loginMsg').classList.add('err'); return; }
     $('pw').value = ''; $('loginMsg').textContent = ''; show();
+  });
+  $('pwForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if ($('pw1').value !== $('pw2').value) { $('pwMsg').textContent = 'The two passwords differ.'; $('pwMsg').classList.add('err'); return; }
+    $('pwMsg').textContent = 'Saving…'; $('pwMsg').classList.remove('err');
+    const { error } = await sb.auth.updateUser({ password: $('pw1').value });
+    if (error) { $('pwMsg').textContent = error.message; $('pwMsg').classList.add('err'); return; }
+    $('pw1').value = $('pw2').value = ''; needPw = false; history.replaceState(null, '', location.pathname); show();
   });
   $('out').addEventListener('click', async () => { await sb.auth.signOut(); all = []; show(); });
   $('q').addEventListener('input', render); $('aud').addEventListener('change', render); $('reload').addEventListener('click', load);
