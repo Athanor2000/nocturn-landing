@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>NOCTURN Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@600;900&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+/* Admin: one screen, sign in then the waitlist as a table. Same tokens as the landing. */
+:root { --black:#000; --night:#0B0A09; --bone:#EFEBE4; --sand:#C9C3B8; --ash:#9E978C; --line:rgba(239,235,228,.12); --accent:#FF3B1F;
+  --sans:'Instrument Sans','Helvetica Neue',Arial,sans-serif; --led:'Doto','Courier New',monospace; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--black); color: var(--bone); font: 15px/1.5 var(--sans); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 28px max(16px, env(safe-area-inset-right, 0px)) 60px max(16px, env(safe-area-inset-left, 0px)); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+.brand { font: 900 20px var(--led); letter-spacing: 3px; } .brand b { color: var(--accent); }
+h1 { margin: 0 0 6px; font-stretch: 75%; font-weight: 700; font-size: 56px; line-height: .9; text-transform: uppercase; }
+.led { font: 900 12px var(--led); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); }
+.card { border: 1px solid var(--line); border-radius: 20px; background: var(--night); padding: 22px; }
+form.login { max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
+input, select { height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: #000; color: var(--bone); font: 500 15px var(--sans); }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+button { height: 46px; padding: 0 20px; border-radius: 999px; border: 0; background: var(--accent); color: #000; font: 700 17px var(--sans); font-stretch: 75%; text-transform: uppercase; cursor: pointer; }
+button.ghost { background: transparent; color: var(--bone); border: 1px solid var(--line); }
+button.mini { height: 30px; padding: 0 12px; font-size: 13px; }
+.msg { min-height: 1.3em; font: 900 12px var(--led); letter-spacing: .06em; text-transform: uppercase; color: var(--ash); }
+.msg.err { color: var(--accent); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0; }
+.stat { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: var(--night); }
+.stat b { display: block; font: 900 34px/1 var(--led); color: var(--bone); font-variant-numeric: tabular-nums; }
+.stat.hot b { color: var(--accent); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 14px; }
+.tools input { flex: 1; min-width: 200px; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+table { width: 100%; min-width: 760px; border-collapse: collapse; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font: 900 11px var(--led); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); background: var(--night); position: sticky; top: 0; }
+td.t { font: 600 13px var(--led); color: var(--sand); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); font: 900 11px var(--led); letter-spacing: .06em; text-transform: uppercase; }
+.pill.dj { border-color: rgba(255,59,31,.6); color: var(--accent); }
+.pill.organiser { border-color: rgba(239,235,228,.45); }
+.empty { padding: 30px; text-align: center; color: var(--ash); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="brand">NOCTURN <b>·</b> ADMIN</span><button class="ghost mini" id="out" hidden>Sign out</button></header>
+
+  <section id="login">
+    <h1>Waitlist</h1>
+    <p class="led" style="margin:0 0 18px">Sign in with your NOCTURN admin account</p>
+    <form class="login card" id="loginForm">
+      <input type="email" id="em" autocomplete="username" placeholder="Email" required aria-label="Email">
+      <input type="password" id="pw" autocomplete="current-password" placeholder="Password" required aria-label="Password">
+      <button type="submit">Sign in</button>
+      <p class="msg" id="loginMsg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <h1>Waitlist</h1>
+    <p class="led" id="who"></p>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search an email or a city" aria-label="Search">
+      <select id="aud" aria-label="Filter by audience"><option value="">Everyone</option><option value="raver">Ravers</option><option value="dj">DJs / artists</option><option value="organiser">Organisers / clubs</option></select>
+      <button class="ghost" id="csv" type="button">Export CSV</button>
+      <button class="ghost" id="reload" type="button">Refresh</button>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Signed up</th><th>Email</th><th>Who</th><th>City</th><th>From</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="msg" id="appMsg" role="status" aria-live="polite"></p>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(() => {
+  const sb = supabase.createClient('https://mgibrdwinygvcwvkebac.supabase.co', 'sb_publishable_MgGRYGAGfv7zDDP3Fa-64g_JC7SNvwg');
+  const $ = (id) => document.getElementById(id);
+  let all = [], confirmId = null;
+  const fmt = (d) => new Date(d).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  async function show() {
+    const { data: { session } } = await sb.auth.getSession();
+    $('login').hidden = !!session; $('app').hidden = !session; $('out').hidden = !session;
+    if (session) { $('who').textContent = 'Signed in as ' + session.user.email; await load(); }
+  }
+
+  async function load() {
+    $('appMsg').textContent = 'Loading…'; $('appMsg').classList.remove('err');
+    const { data, error } = await sb.from('waitlist_signups').select('id,email,audience,city,source,created_at').order('created_at', { ascending: false }).limit(10000);
+    if (error) { $('appMsg').textContent = 'Could not read the list: ' + error.message; $('appMsg').classList.add('err'); all = []; render(); return; }
+    all = data || [];
+    $('appMsg').textContent = all.length ? '' : 'The list is empty, or this account is not an admin (only ADMIN accounts can read it).';
+    render();
+  }
+
+  function render() {
+    const q = $('q').value.trim().toLowerCase(), a = $('aud').value;
+    const rows = all.filter((r) => (!a || r.audience === a) && (!q || r.email.includes(q) || (r.city || '').toLowerCase().includes(q)));
+    const n = (k) => all.filter((r) => r.audience === k).length;
+    const day = all.filter((r) => Date.now() - new Date(r.created_at) < 864e5).length;
+    $('stats').innerHTML = [['Total', all.length, 'hot'], ['Ravers', n('raver')], ['DJs / artists', n('dj')], ['Organisers', n('organiser')], ['Last 24 h', day]]
+      .map(([l, v, c]) => `<div class="stat ${c || ''}"><b>${v}</b><span class="led">${l}</span></div>`).join('');
+    $('rows').innerHTML = rows.length ? rows.map((r) => `<tr><td class="t">${fmt(r.created_at)}</td><td>${esc(r.email)}</td><td><span class="pill ${esc(r.audience)}">${esc(r.audience)}</span></td><td>${esc(r.city || '—')}</td><td class="t">${esc(r.source)}</td>
+      <td>${confirmId === r.id ? `<button class="mini" data-del="${r.id}">Confirm delete</button> <button class="ghost mini" data-cancel>Cancel</button>` : `<button class="ghost mini" data-ask="${r.id}">Delete</button>`}</td></tr>`).join('')
+      : '<tr><td colspan="6" class="empty">No sign-ups match.</td></tr>';
+  }
+
+  $('rows').addEventListener('click', async (e) => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.ask) { confirmId = t.dataset.ask; render(); return; }
+    if ('cancel' in t.dataset) { confirmId = null; render(); return; }
+    if (t.dataset.del) {
+      const { error } = await sb.from('waitlist_signups').delete().eq('id', t.dataset.del);
+      confirmId = null;
+      if (error) { $('appMsg').textContent = 'Delete failed: ' + error.message; $('appMsg').classList.add('err'); render(); return; }
+      all = all.filter((r) => r.id !== t.dataset.del); render(); $('appMsg').textContent = 'Deleted.';
+    }
+  });
+
+  $('csv').addEventListener('click', () => {
+    const lines = [['signed_up', 'email', 'audience', 'city', 'source']].concat(all.map((r) => [r.created_at, r.email, r.audience, r.city || '', r.source]));
+    const csv = lines.map((l) => l.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'nocturn-waitlist-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); URL.revokeObjectURL(a.href);
+  });
+
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); $('loginMsg').textContent = 'Signing in…'; $('loginMsg').classList.remove('err');
+    const { error } = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+    if (error) { $('loginMsg').textContent = error.message; $('loginMsg').classList.add('err'); return; }
+    $('pw').value = ''; $('loginMsg').textContent = ''; show();
+  });
+  $('out').addEventListener('click', async () => { await sb.auth.signOut(); all = []; show(); });
+  $('q').addEventListener('input', render); $('aud').addEventListener('change', render); $('reload').addEventListener('click', load);
+  show();
+})();
+</script>
+</body>
+</html>

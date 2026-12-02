@@ -107,6 +107,32 @@ a { color: inherit; }
 .hero-copy { display: flex; flex-direction: column; gap: 22px; max-width: 560px; min-width: 0; }
 .hero-copy p { margin: 0; font-size: clamp(17px, 1.7vw, 20px); color: var(--sand); }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+/* the waitlist form */
+.wl { display: flex; flex-direction: column; gap: 10px; max-width: 560px; width: 100%; }
+.wl-row { display: flex; gap: 8px; padding: 6px; border-radius: 999px; border: 1px solid rgba(239,235,228,.3); background: rgba(0,0,0,.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.wl-row:focus-within { border-color: var(--accent); }
+.wl input[type=email], .wl input[type=text] { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 0; background: transparent; color: var(--bone); font: 500 17px var(--sans); outline: none; }
+.wl input::placeholder { color: var(--ash); }
+.wl .btn { min-height: 48px; padding: 0 22px; font-size: 18px; flex: none; }
+.wl-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.wl select, .wl-opts input[type=text] { height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(0,0,0,.6); color: var(--bone); font: 900 12px var(--led); letter-spacing: .06em; text-transform: uppercase; }
+.wl-opts input[type=text] { flex: 1; min-width: 160px; font: 500 14px var(--sans); text-transform: none; letter-spacing: 0; }
+.wl select:focus-visible, .wl-opts input:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+.wl-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ash); cursor: pointer; }
+.wl-consent input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--accent); flex: none; }
+.wl-msg { margin: 0; min-height: 1.2em; font: 900 13px/1.3 var(--led); letter-spacing: .06em; text-transform: uppercase; color: var(--ash); }
+.wl-msg.err { color: var(--accent); }
+.wl.done .wl-row, .wl.done .wl-opts, .wl.done .wl-consent { display: none; }
+.wl.done .wl-msg { color: var(--bone); font-size: 16px; }
+.wl-panel { max-width: 720px; margin: 0 0 40px; padding: 22px; border-radius: 24px; border: 1px solid rgba(255,59,31,.5); background: rgba(0,0,0,.75); }
+.wl-panel .wl { max-width: none; }
+.final .wl { margin: 0 auto; text-align: left; }
+.door .foot { text-decoration: none; }
+.door .foot:hover { color: var(--black); text-decoration: underline; }
+@media (max-width: 520px) {
+  .wl-row { flex-direction: column; border-radius: 20px; }
+  .wl .btn { width: 100%; }
+}
 /* store badges: the app is not in the stores yet, so they say "soon" and lead to the waitlist */
 .stores { display: flex; flex-wrap: wrap; gap: 10px; }
 .store { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px 0 14px; border-radius: 12px; border: 1px solid rgba(239,235,228,.45); background: #000; color: var(--bone); text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
@@ -349,7 +375,7 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
       <a href="#why">WHY NOCTURN</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-hot btn-sm" href="#join">Join the waitlist</a>
+    <a class="btn btn-hot btn-sm" href="#join-form">Join the waitlist</a>
   </div>
 </header>
 
@@ -367,13 +393,15 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
       <div class="hero-row">
         <div class="hero-copy">
           <p>Every underground techno night of the scene on one live laser map. Checked at the source, not guessed. And the DJs rising before the posters.</p>
-          <div class="ctas">
-            <a class="btn btn-hot" href="https://tally.so/r/X5592Y" target="_blank" rel="noopener">Join the waitlist <span class="arr">→</span></a>
-            <a class="btn btn-ghost" href="#join">DJ or club? <span class="arr">↓</span></a>
-          </div>
+          <form class="wl" data-source="hero" novalidate>
+            <div class="wl-row"><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="your@email.com" aria-label="Your email"><button class="btn btn-hot" type="submit">Join the waitlist <span class="arr">→</span></button></div>
+            <div class="wl-opts"><select name="audience" aria-label="I am"><option value="raver">I'm a raver</option><option value="dj">I'm a DJ / artist</option><option value="organiser">I'm an organiser / club</option></select></div>
+            <label class="wl-consent"><input type="checkbox" name="consent" required> <span>Email me when NOCTURN opens. Nothing else, unsubscribe anytime.</span></label>
+            <p class="wl-msg" role="status" aria-live="polite"></p>
+          </form>
           <div class="stores" aria-label="Coming soon to the App Store and Google Play">
-            <a class="store" href="https://tally.so/r/X5592Y" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/></svg><span><small>Soon on the</small><b>App Store</b></span></a>
-            <a class="store" href="https://tally.so/r/X5592Y" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l9.5-8.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 3.5 18.5 11 14.5 12M5 20.5 18.5 13 14.5 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><small>Soon on</small><b>Google Play</b></span></a>
+            <a class="store" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/></svg><span><small>Soon on the</small><b>App Store</b></span></a>
+            <a class="store" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l9.5-8.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 3.5 18.5 11 14.5 12M5 20.5 18.5 13 14.5 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><small>Soon on</small><b>Google Play</b></span></a>
           </div>
         </div>
         <div class="coords led" aria-hidden="true">
@@ -616,9 +644,17 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
   <div class="photo-bg" aria-hidden="true"><img src="photos/club-bars.jpg?v=30b86c74" alt="" loading="lazy" decoding="async" style="object-position:50% 35%"></div>
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow"><span class="dot"></span>The waitlist · iPhone first</span>
+      <span class="eyebrow"><span class="dot"></span>The waitlist · iOS & Android</span>
       <h2 id="join-title" class="h2 cond">Pick your<br><span class="acc">door.</span></h2>
-      <p class="lede">Three ways in. Two minutes each. Tell us who you are and where you dance, and you'll be among the first on the map.</p>
+      <p class="lede">Leave your email and you'll be among the first on the map. Then, if you have two minutes, tell us more through your door.</p>
+    </div>
+    <div class="wl-panel rv" id="join-form">
+      <form class="wl wl-big" data-source="join" novalidate>
+            <div class="wl-row"><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="your@email.com" aria-label="Your email"><button class="btn btn-hot" type="submit">Join the waitlist <span class="arr">→</span></button></div>
+            <div class="wl-opts"><select name="audience" aria-label="I am"><option value="raver">I'm a raver</option><option value="dj">I'm a DJ / artist</option><option value="organiser">I'm an organiser / club</option></select><input type="text" name="city" maxlength="80" autocomplete="address-level2" placeholder="Your city (optional)" aria-label="Your city, optional"></div>
+            <label class="wl-consent"><input type="checkbox" name="consent" required> <span>Email me when NOCTURN opens. Nothing else, unsubscribe anytime.</span></label>
+            <p class="wl-msg" role="status" aria-live="polite"></p>
+          </form>
     </div>
     <div class="doors">
       <article class="door main rv">
@@ -635,8 +671,8 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <div class="door-stub">
           <div class="admit"><span>ADMIT ONE</span><span>WAITLIST · RAVERS</span></div>
           <div class="bar" aria-hidden="true"></div>
-        <a class="btn btn-hot" href="https://tally.so/r/X5592Y" target="_blank" rel="noopener">Join as a raver <span class="arr">→</span></a>
-        <span class="foot">2 MIN · TALLY FORM</span>
+        <a class="btn btn-hot" href="#join-form" data-aud="raver">Join as a raver <span class="arr">→</span></a>
+        <a class="foot" href="https://tally.so/r/X5592Y" target="_blank" rel="noopener">TELL US MORE · 2 MIN SURVEY ↗</a>
         </div>
       </article>
       <article class="door rv">
@@ -653,8 +689,8 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <div class="door-stub">
           <div class="admit"><span>ADMIT ONE</span><span>WAITLIST · DJS</span></div>
           <div class="bar" aria-hidden="true"></div>
-        <a class="btn btn-ink" href="https://tally.so/r/Z99WWz" target="_blank" rel="noopener">Join as a DJ <span class="arr">→</span></a>
-        <span class="foot">2 MIN · TALLY FORM</span>
+        <a class="btn btn-ink" href="#join-form" data-aud="dj">Join as a DJ <span class="arr">→</span></a>
+        <a class="foot" href="https://tally.so/r/Z99WWz" target="_blank" rel="noopener">TELL US MORE · 2 MIN SURVEY ↗</a>
         </div>
       </article>
       <article class="door rv">
@@ -671,8 +707,8 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <div class="door-stub">
           <div class="admit"><span>ADMIT ONE</span><span>WAITLIST · ORGANISERS</span></div>
           <div class="bar" aria-hidden="true"></div>
-        <a class="btn btn-ink" href="https://tally.so/r/Z99WAa" target="_blank" rel="noopener">Join as an organiser <span class="arr">→</span></a>
-        <span class="foot">2 MIN · TALLY FORM</span>
+        <a class="btn btn-ink" href="#join-form" data-aud="organiser">Join as an organiser <span class="arr">→</span></a>
+        <a class="foot" href="https://tally.so/r/Z99WAa" target="_blank" rel="noopener">TELL US MORE · 2 MIN SURVEY ↗</a>
         </div>
       </article>
     </div>
@@ -705,10 +741,12 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
     <span class="bigluna"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" aria-hidden="true"><g fill="#EFEBE4"><circle cx="175.3" cy="91.3" r="3.78"/><circle cx="182.2" cy="84.7" r="3.61"/><circle cx="188.8" cy="78.4" r="3.43"/><circle cx="195.1" cy="72.4" r="3.26"/><circle cx="201.1" cy="66.5" r="3.08"/><circle cx="206.7" cy="60.9" r="2.91"/><circle cx="212.0" cy="55.5" r="2.73"/><circle cx="217.0" cy="50.3" r="2.56"/><circle cx="221.6" cy="45.4" r="2.38"/><circle cx="226.0" cy="40.7" r="2.21"/><circle cx="230.0" cy="36.2" r="2.03"/><circle cx="233.6" cy="31.9" r="1.86"/><circle cx="237.0" cy="27.8" r="1.68"/><circle cx="240.0" cy="24.0" r="1.50"/><circle cx="186.6" cy="106.5" r="3.78"/><circle cx="196.7" cy="103.6" r="3.61"/><circle cx="206.3" cy="101.1" r="3.43"/><circle cx="215.2" cy="99.1" r="3.26"/><circle cx="223.6" cy="97.6" r="3.08"/><circle cx="231.5" cy="96.5" r="2.91"/><circle cx="238.8" cy="96.0" r="2.73"/><circle cx="245.5" cy="96.0" r="2.56"/><circle cx="251.6" cy="96.4" r="2.38"/><circle cx="257.2" cy="97.3" r="2.21"/><circle cx="262.3" cy="98.8" r="2.03"/><circle cx="266.7" cy="100.7" r="1.86"/><circle cx="270.6" cy="103.1" r="1.68"/><circle cx="274.0" cy="106.0" r="1.50"/><circle cx="187.0" cy="126.5" r="3.78"/><circle cx="197.3" cy="129.3" r="3.61"/><circle cx="207.0" cy="132.5" r="3.43"/><circle cx="216.1" cy="136.1" r="3.26"/><circle cx="224.5" cy="140.0" r="3.08"/><circle cx="232.3" cy="144.3" r="2.91"/><circle cx="239.5" cy="149.0" r="2.73"/><circle cx="246.0" cy="154.0" r="2.56"/><circle cx="251.9" cy="159.4" r="2.38"/><circle cx="257.2" cy="165.2" r="2.21"/><circle cx="261.9" cy="171.4" r="2.03"/><circle cx="265.9" cy="177.9" r="1.86"/><circle cx="269.3" cy="184.8" r="1.68"/><circle cx="272.0" cy="192.0" r="1.50"/><circle cx="175.2" cy="146.1" r="3.78"/><circle cx="183.8" cy="154.3" r="3.61"/><circle cx="191.8" cy="162.6" r="3.43"/><circle cx="199.2" cy="171.1" r="3.26"/><circle cx="206.0" cy="179.8" r="3.08"/><circle cx="212.2" cy="188.6" r="2.91"/><circle cx="217.8" cy="197.5" r="2.73"/><circle cx="222.7" cy="206.6" r="2.56"/><circle cx="227.1" cy="215.8" r="2.38"/><circle cx="230.9" cy="225.1" r="2.21"/><circle cx="234.1" cy="234.6" r="2.03"/><circle cx="236.7" cy="244.3" r="1.86"/><circle cx="238.6" cy="254.1" r="1.68"/><circle cx="240.0" cy="264.0" r="1.50"/><circle cx="124.7" cy="91.3" r="3.78"/><circle cx="117.8" cy="84.7" r="3.61"/><circle cx="111.2" cy="78.4" r="3.43"/><circle cx="104.9" cy="72.4" r="3.26"/><circle cx="98.9" cy="66.5" r="3.08"/><circle cx="93.3" cy="60.9" r="2.91"/><circle cx="88.0" cy="55.5" r="2.73"/><circle cx="83.0" cy="50.3" r="2.56"/><circle cx="78.4" cy="45.4" r="2.38"/><circle cx="74.0" cy="40.7" r="2.21"/><circle cx="70.0" cy="36.2" r="2.03"/><circle cx="66.4" cy="31.9" r="1.86"/><circle cx="63.0" cy="27.8" r="1.68"/><circle cx="60.0" cy="24.0" r="1.50"/><circle cx="113.4" cy="106.5" r="3.78"/><circle cx="103.3" cy="103.6" r="3.61"/><circle cx="93.7" cy="101.1" r="3.43"/><circle cx="84.8" cy="99.1" r="3.26"/><circle cx="76.4" cy="97.6" r="3.08"/><circle cx="68.5" cy="96.5" r="2.91"/><circle cx="61.2" cy="96.0" r="2.73"/><circle cx="54.5" cy="96.0" r="2.56"/><circle cx="48.4" cy="96.4" r="2.38"/><circle cx="42.8" cy="97.3" r="2.21"/><circle cx="37.7" cy="98.8" r="2.03"/><circle cx="33.3" cy="100.7" r="1.86"/><circle cx="29.4" cy="103.1" r="1.68"/><circle cx="26.0" cy="106.0" r="1.50"/><circle cx="113.0" cy="126.5" r="3.78"/><circle cx="102.7" cy="129.3" r="3.61"/><circle cx="93.0" cy="132.5" r="3.43"/><circle cx="83.9" cy="136.1" r="3.26"/><circle cx="75.5" cy="140.0" r="3.08"/><circle cx="67.7" cy="144.3" r="2.91"/><circle cx="60.5" cy="149.0" r="2.73"/><circle cx="54.0" cy="154.0" r="2.56"/><circle cx="48.1" cy="159.4" r="2.38"/><circle cx="42.8" cy="165.2" r="2.21"/><circle cx="38.1" cy="171.4" r="2.03"/><circle cx="34.1" cy="177.9" r="1.86"/><circle cx="30.7" cy="184.8" r="1.68"/><circle cx="28.0" cy="192.0" r="1.50"/><circle cx="124.8" cy="146.1" r="3.78"/><circle cx="116.2" cy="154.3" r="3.61"/><circle cx="108.2" cy="162.6" r="3.43"/><circle cx="100.8" cy="171.1" r="3.26"/><circle cx="94.0" cy="179.8" r="3.08"/><circle cx="87.8" cy="188.6" r="2.91"/><circle cx="82.2" cy="197.5" r="2.73"/><circle cx="77.3" cy="206.6" r="2.56"/><circle cx="72.9" cy="215.8" r="2.38"/><circle cx="69.1" cy="225.1" r="2.21"/><circle cx="65.9" cy="234.6" r="2.03"/><circle cx="63.3" cy="244.3" r="1.86"/><circle cx="61.4" cy="254.1" r="1.68"/><circle cx="60.0" cy="264.0" r="1.50"/><circle cx="120.4" cy="134.1" r="4.35"/><circle cx="130.5" cy="134.1" r="3.60"/><circle cx="140.6" cy="134.1" r="2.88"/><circle cx="150.7" cy="134.1" r="2.19"/><circle cx="110.2" cy="144.2" r="4.84"/><circle cx="120.4" cy="144.2" r="4.13"/><circle cx="130.5" cy="144.2" r="3.36"/><circle cx="140.6" cy="144.2" r="2.59"/><circle cx="100.1" cy="154.4" r="4.84"/><circle cx="110.2" cy="154.4" r="4.83"/><circle cx="120.4" cy="154.4" r="4.03"/><circle cx="130.5" cy="154.4" r="3.24"/><circle cx="140.6" cy="154.4" r="2.44"/><circle cx="100.1" cy="164.5" r="4.84"/><circle cx="110.2" cy="164.5" r="4.84"/><circle cx="120.4" cy="164.5" r="4.05"/><circle cx="130.5" cy="164.5" r="3.26"/><circle cx="140.6" cy="164.5" r="2.47"/><circle cx="100.1" cy="174.6" r="4.84"/><circle cx="110.2" cy="174.6" r="4.84"/><circle cx="120.4" cy="174.6" r="4.18"/><circle cx="130.5" cy="174.6" r="3.41"/><circle cx="140.6" cy="174.6" r="2.66"/><circle cx="150.7" cy="174.6" r="1.91"/><circle cx="100.1" cy="184.7" r="4.84"/><circle cx="110.2" cy="184.7" r="4.84"/><circle cx="120.4" cy="184.7" r="4.43"/><circle cx="130.5" cy="184.7" r="3.69"/><circle cx="140.6" cy="184.7" r="2.98"/><circle cx="150.7" cy="184.7" r="2.31"/><circle cx="100.1" cy="194.8" r="4.84"/><circle cx="110.2" cy="194.8" r="4.84"/><circle cx="120.4" cy="194.8" r="4.76"/><circle cx="130.5" cy="194.8" r="4.08"/><circle cx="140.6" cy="194.8" r="3.43"/><circle cx="150.7" cy="194.8" r="2.83"/><circle cx="160.8" cy="194.8" r="2.31"/><circle cx="171.0" cy="194.8" r="1.90"/><circle cx="100.1" cy="205.0" r="4.84"/><circle cx="110.2" cy="205.0" r="4.84"/><circle cx="120.4" cy="205.0" r="4.84"/><circle cx="130.5" cy="205.0" r="4.55"/><circle cx="140.6" cy="205.0" r="3.95"/><circle cx="150.7" cy="205.0" r="3.42"/><circle cx="160.8" cy="205.0" r="2.97"/><circle cx="171.0" cy="205.0" r="2.63"/><circle cx="181.1" cy="205.0" r="2.44"/><circle cx="191.2" cy="205.0" r="2.41"/><circle cx="201.3" cy="205.0" r="2.54"/><circle cx="100.1" cy="215.1" r="4.84"/><circle cx="110.2" cy="215.1" r="4.84"/><circle cx="120.4" cy="215.1" r="4.84"/><circle cx="130.5" cy="215.1" r="4.84"/><circle cx="140.6" cy="215.1" r="4.54"/><circle cx="150.7" cy="215.1" r="4.07"/><circle cx="160.8" cy="215.1" r="3.68"/><circle cx="171.0" cy="215.1" r="3.39"/><circle cx="181.1" cy="215.1" r="3.23"/><circle cx="191.2" cy="215.1" r="3.20"/><circle cx="201.3" cy="215.1" r="3.32"/><circle cx="110.2" cy="225.2" r="4.84"/><circle cx="120.4" cy="225.2" r="4.84"/><circle cx="130.5" cy="225.2" r="4.84"/><circle cx="140.6" cy="225.2" r="4.84"/><circle cx="150.7" cy="225.2" r="4.75"/><circle cx="160.8" cy="225.2" r="4.41"/><circle cx="171.0" cy="225.2" r="4.16"/><circle cx="181.1" cy="225.2" r="4.02"/><circle cx="191.2" cy="225.2" r="4.00"/><circle cx="120.4" cy="235.3" r="4.84"/><circle cx="130.5" cy="235.3" r="4.84"/><circle cx="140.6" cy="235.3" r="4.84"/><circle cx="150.7" cy="235.3" r="4.84"/><circle cx="160.8" cy="235.3" r="4.84"/><circle cx="171.0" cy="235.3" r="4.84"/><circle cx="181.1" cy="235.3" r="4.81"/><circle cx="129.1" cy="79.1" r="4.84"/><circle cx="139.2" cy="79.1" r="4.84"/><circle cx="149.4" cy="79.1" r="4.84"/><circle cx="159.5" cy="79.1" r="4.84"/><circle cx="169.6" cy="79.1" r="4.84"/><circle cx="149.4" cy="89.2" r="4.84"/><circle cx="149.4" cy="99.4" r="4.84"/><circle cx="179.7" cy="99.4" r="4.84"/><circle cx="129.1" cy="109.5" r="4.84"/><circle cx="139.2" cy="109.5" r="4.84"/><circle cx="149.4" cy="109.5" r="4.84"/><circle cx="159.5" cy="109.5" r="4.84"/><circle cx="169.6" cy="109.5" r="4.84"/><circle cx="129.1" cy="119.6" r="4.84"/><circle cx="139.2" cy="119.6" r="4.84"/><circle cx="149.4" cy="119.6" r="4.84"/><circle cx="159.5" cy="119.6" r="4.84"/><circle cx="169.6" cy="119.6" r="4.84"/><circle cx="149.4" cy="129.7" r="4.84"/></g><g fill="#FF3B1F" class="luna-eyes"><path d="M154 104 L176 88 L173 100 Z"/><path d="M146 104 L124 88 L127 100 Z"/></g></svg></span>
     <h2 id="final-title" class="h2 cond">Find it here.<br><span class="acc">Lose yourself there.</span></h2>
     <p class="lede">Get on the list. Be on the map the night it opens.</p>
-    <div class="ctas" style="justify-content:center">
-      <a class="btn btn-hot" href="https://tally.so/r/X5592Y" target="_blank" rel="noopener">Join the waitlist <span class="arr">→</span></a>
-      <a class="btn btn-ghost" href="#join">DJ or organiser</a>
-    </div>
+    <form class="wl" data-source="final" novalidate>
+            <div class="wl-row"><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="your@email.com" aria-label="Your email"><button class="btn btn-hot" type="submit">Join the waitlist <span class="arr">→</span></button></div>
+            <div class="wl-opts"><select name="audience" aria-label="I am"><option value="raver">I'm a raver</option><option value="dj">I'm a DJ / artist</option><option value="organiser">I'm an organiser / club</option></select></div>
+            <label class="wl-consent"><input type="checkbox" name="consent" required> <span>Email me when NOCTURN opens. Nothing else, unsubscribe anytime.</span></label>
+            <p class="wl-msg" role="status" aria-live="polite"></p>
+          </form>
   </div>
 </section>
 </main>
@@ -729,6 +767,31 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const BEAT = 60 / 130;
   const rgba = (o) => `rgba(255,59,31,${o})`;
+
+  // ---------- the waitlist form: one call to Supabase, no tracking ----------
+  const SB_URL = 'https://mgibrdwinygvcwvkebac.supabase.co', SB_KEY = 'sb_publishable_MgGRYGAGfv7zDDP3Fa-64g_JC7SNvwg';
+  document.querySelectorAll('form.wl').forEach((f) => {
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = f.querySelector('.wl-msg'), btn = f.querySelector('button');
+      const email = f.email.value.trim(), consent = f.consent.checked;
+      msg.classList.remove('err');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'Check your email address.'; msg.classList.add('err'); f.email.focus(); return; }
+      if (!consent) { msg.textContent = 'Tick the box so we can email you.'; msg.classList.add('err'); return; }
+      btn.disabled = true; msg.textContent = 'Sending…';
+      try {
+        const r = await fetch(SB_URL + '/rest/v1/rpc/join_waitlist', { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_email: email, p_audience: f.audience.value, p_city: f.city ? f.city.value : null, p_consent: true, p_source: f.dataset.source }) });
+        if (!r.ok) throw new Error(String(r.status));
+        f.classList.add('done'); msg.textContent = "You're on the list. See you on the floor.";
+      } catch (err) { msg.textContent = 'That did not go through. Try again in a moment.'; msg.classList.add('err'); btn.disabled = false; }
+    });
+  });
+  // the doors pick who you are in the form above them
+  document.querySelectorAll('[data-aud]').forEach((a) => a.addEventListener('click', () => {
+    const f = document.querySelector('#join-form form'); if (!f) return;
+    f.audience.value = a.dataset.aud; setTimeout(() => f.email.focus({ preventScroll: true }), 400);
+  }));
 
   // nav turns solid after the hero top
   const nav = document.getElementById('nav');
