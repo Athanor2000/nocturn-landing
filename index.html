@@ -220,6 +220,7 @@ a { color: inherit; }
 /* phone frames that hold real captures of the app (390 × 844 points), scaled with --s */
 .phone { --s: .74; position: relative; z-index: 1; flex: none; width: calc(390px * var(--s) + 16px); height: calc(844px * var(--s) + 16px); padding: 8px; border-radius: calc(54px * var(--s) + 8px); background: linear-gradient(160deg, #2A2724, #0E0D0C 40%, #1D1B19); box-shadow: 0 0 0 1px rgba(239,235,228,.14), 0 40px 90px -30px rgba(0,0,0,.9), 0 30px 120px -40px rgba(255,59,31,.45); }
 .phone-in { position: relative; width: 100%; height: 100%; border-radius: calc(54px * var(--s)); overflow: hidden; background: #000; }
+.stage .creative { position: relative; z-index: 1; display: block; width: min(100%, 520px); height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 40px 90px -30px rgba(0,0,0,.9), 0 30px 120px -40px rgba(255,59,31,.45); }
 .phone-in .shot { display: block; width: 100%; height: 100%; object-fit: cover; }
 .phone.back { --s: .6; transform: rotate(-6deg) translateY(28px); margin-right: -70px; opacity: .92; }
 .phone.tilt { transform: rotate(3deg); }
@@ -459,7 +460,7 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
     <ul class="trip rv" aria-label="The three things NOCTURN does">
       <li><img src="triptych/01.jpg" width="1080" height="1440" loading="lazy" decoding="async" alt="The map: tonight's techno nights on one live laser map. App screen, demo nights."></li>
       <li><img src="triptych/02.jpg" width="1080" height="1440" loading="lazy" decoding="async" alt="Rising DJs: the selectors rising fastest in your city. App screen, demo ranking."></li>
-      <li><img src="triptych/03.jpg" width="1080" height="1440" loading="lazy" decoding="async" alt="Phone down: meeting point, leave-by alarm, SOS offline."></li>
+      <li><img src="triptych/03-drop.jpg" width="1080" height="1440" loading="lazy" decoding="async" alt="Drop your rave: snap the flyer, a person checks it, it's on the map."></li>
     </ul>
   </div>
 </section>
@@ -476,10 +477,7 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <p>Open the app at 23:00. The city is black, and the dots heat up where the night is going. Tap a club and its lasers fire. Pull up the sheet: on now, starting soon, later, afters. Pinch out and every city in Europe is one laser, beating on the same tempo.</p>
         <div class="chips"><span class="hot">130 BPM</span><span>Night slider 22:00 → 08:00</span><span>Zoom to Europe</span><span>Meet me here</span></div>
       </div>
-      <div class="stage rv">
-        <div class="phone back"><div class="phone-in"><img class="shot" src="shots/europe.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="NOCTURN app: the map zoomed out to Europe, one laser per city"></div></div>
-        <div class="phone"><div class="phone-in"><img class="shot" src="shots/tonight.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="NOCTURN app: the Tonight map of Berlin with two nights on"></div></div>
-      </div>
+      <div class="stage rv"><img class="creative" src="triptych/ad-berlin.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="Berlin drawn in dots with one red hot spot: Where is the rave?"></div>
     </article>
 
     <article class="feat flip">
@@ -501,10 +499,7 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <div class="chips"><span class="hot">▮ RISING</span><span class="hot">NEXT SIGNAL</span><span class="hot">EARLY EAR</span><span>3 dates in 90 days to qualify</span></div>
         <div class="feat-quote">Followers don't decide who's heard.</div>
       </div>
-      <div class="stage rv">
-        <div class="phone back"><div class="phone-in"><img class="shot" src="shots/artist.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="NOCTURN app: a selector page with the Rising badge"></div></div>
-        <div class="phone"><div class="phone-in"><img class="shot" src="shots/selectors.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="NOCTURN app: Next Signal, the five selectors rising fastest"></div></div>
-      </div>
+      <div class="stage rv"><img class="creative" src="triptych/02.jpg" width="1080" height="1440" loading="lazy" decoding="async" alt="Hear them first: the selectors rising fastest in your city. App screen, demo ranking."></div>
     </article>
 
     <article class="feat flip">
@@ -528,7 +523,7 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <div class="chips"><span>Meet point</span><span>Leave by</span><span class="hot">SOS offline</span></div>
         <div class="feat-quote">The phone never goes on the floor.</div>
       </div>
-      <div class="stage rv"><div class="phone"><div class="phone-in"><img class="shot" src="shots/phone-down.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="NOCTURN app: Phone down mode with meet point, leave by and SOS"></div></div></div>
+      <div class="stage rv"><img class="creative" src="triptych/03.jpg" width="1080" height="1440" loading="lazy" decoding="async" alt="Eyes up. Phone down: meeting point, leave-by alarm, SOS offline."></div>
     </article>
 
     <article class="feat flip">
@@ -551,7 +546,7 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <p>Throwing a night? Snap the flyer, paste a link or fill it by hand. Three steps and it's sent. A person checks it before it goes on the map, so the map stays honest.</p>
         <div class="chips"><span>Scan a flyer</span><span>Paste a link</span><span class="hot">Reviewed by a human</span></div>
       </div>
-      <div class="stage rv"><div class="phone"><div class="phone-in"><img class="shot" src="shots/drop.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="NOCTURN app: Drop your rave, scan a flyer, paste a link or fill it by hand"></div></div></div>
+      <div class="stage rv"><img class="creative" src="triptych/03-drop.jpg" width="1080" height="1440" loading="lazy" decoding="async" alt="Drop your rave: snap the flyer, a person checks it, it's on the map."></div>
     </article>
   </div>
 </section>
