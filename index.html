@@ -133,14 +133,14 @@ a { color: inherit; }
   .wl-row { flex-direction: column; border-radius: 20px; }
   .wl .btn { width: 100%; }
 }
-/* store badges: the app is not in the stores yet, so they say "soon" and lead to the waitlist */
-.stores { display: flex; flex-wrap: wrap; gap: 10px; }
-.store { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px 0 14px; border-radius: 12px; border: 1px solid rgba(239,235,228,.45); background: #000; color: var(--bone); text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
-.store:hover { border-color: var(--accent); transform: translateY(-1px); }
-.store svg { width: 24px; height: 24px; flex: none; }
-.store span { display: flex; flex-direction: column; line-height: 1.05; }
-.store small { font: 900 10px/1.2 var(--led); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); }
-.store b { font: 700 19px/1.05 var(--sans); letter-spacing: -.01em; }
+/* store badges: Apple's and Google's official badges. The app is not in the stores yet,
+   so they lead to the waitlist and sit under a "coming soon" line */
+.stores-wrap { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.stores-soon { font: 900 10px/1.2 var(--led); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); }
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.store-badge { display: block; line-height: 0; border-radius: 9px; transition: transform .2s ease, box-shadow .2s ease; }
+.store-badge:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px var(--accent); }
+.store-badge img { height: 52px; width: auto; display: block; }
 .coords { position: relative; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(11,10,9,.78); overflow: hidden; }
 .coords::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(239,235,228,.035) 0 1px, transparent 1px 3px); }
 .coords .big { font-size: clamp(22px, 2.6vw, 34px); color: var(--bone); letter-spacing: .02em; }
@@ -452,9 +452,12 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
             <label class="wl-consent"><input type="checkbox" name="consent" required> <span>Email me when NOCTURN opens. Nothing else, unsubscribe anytime.</span></label>
             <p class="wl-msg" role="status" aria-live="polite"></p>
           </form>
-          <div class="stores" aria-label="Coming soon to the App Store and Google Play">
-            <a class="store" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/></svg><span><small>Soon on the</small><b>App Store</b></span></a>
-            <a class="store" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l9.5-8.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 3.5 18.5 11 14.5 12M5 20.5 18.5 13 14.5 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><small>Soon on</small><b>Google Play</b></span></a>
+          <div class="stores-wrap">
+            <span class="stores-soon">Coming soon · join the waitlist</span>
+            <div class="stores">
+              <a class="store-badge" href="#top" aria-label="Coming soon to the App Store, join the waitlist"><img src="stores/app-store.svg?v=2928664f" alt="Download on the App Store" width="156" height="52"></a>
+              <a class="store-badge" href="#top" aria-label="Coming soon to Google Play, join the waitlist"><img src="stores/google-play.png?v=92a9b26b" alt="Get it on Google Play" width="175" height="52"></a>
+            </div>
           </div>
         </div>
         <div class="coords led" aria-hidden="true">
