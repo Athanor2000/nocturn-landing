@@ -347,6 +347,23 @@ table.vs { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 
 .btn-ink:hover { background: var(--accent); color: var(--black); }
 .door-stub .foot { font-family: var(--led); font-weight: 900; font-size: 11px; letter-spacing: .06em; text-align: center; color: var(--mute); }
 
+/* shortened page: 4 small features, DJ points in a row, compact doors */
+.mini-feats { list-style: none; margin: 0; padding: clamp(40px, 6vw, 72px) 0 0; display: grid; gap: 12px; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+@media (min-width: 700px) { .mini-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .mini-feats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mini-feats li { border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: rgba(11,10,9,.8); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mini-feats .k { font-family: var(--led); font-weight: 900; font-size: 12px; letter-spacing: .08em; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+.mini-feats b { font-stretch: 75%; font-weight: 700; text-transform: uppercase; font-size: 28px; line-height: .95; }
+.mini-feats p { margin: 0; color: var(--sand); font-size: 15px; }
+.dj-row { display: block; }
+.dj-row .dj-points { display: grid; grid-template-columns: 1fr; gap: 12px; border-top: 0; }
+@media (min-width: 900px) { .dj-row .dj-points { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.dj-row .dj-points li { grid-template-columns: 1fr; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: rgba(0,0,0,.55); }
+.join .doors .door-top { gap: 10px; padding: 22px 22px 20px; }
+.join .doors .door h3 { font-size: clamp(30px, 3vw, 40px); }
+.join .bigluna { display: block; margin-bottom: 8px; }
+.join .bigluna svg { width: 72px; height: auto; }
+
 /* faq */
 
 .faq-grid { display: grid; gap: 40px; grid-template-columns: 1fr; }
@@ -395,7 +412,7 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
       <a href="#problem">THE PROBLEM</a>
       <a href="#features">THE APP</a>
       <a href="#djs">FOR DJS</a>
-      <a href="#why">WHY NOCTURN</a>
+      <a href="#join">JOIN</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-hot btn-sm" href="#join-form">Join the waitlist</a>
@@ -509,48 +526,21 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
       </article>
     </div>
 
-    <div class="verdict rv">
-      <h3 class="h3 cond">You spend the night <span class="acc">searching</span> instead of dancing.</h3>
-      <div>
-        <div class="clock led" aria-label="From 23:14 to 01:40"><span>23:14</span><span class="to">→</span><span>01:40</span></div>
-        <div class="clock-note led">STILL SCROLLING. STILL NOT DANCING.</div>
-      </div>
-    </div>
+
   </div>
 </section>
 
-<!-- SOLUTION -->
-<section class="sec solution" id="map-section" aria-labelledby="solution-title">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="eyebrow">The fix · NOCTURN</span>
-      <h2 id="solution-title" class="h2 cond">One map.<br>The whole <span class="acc">night.</span></h2>
-      <p class="lede">NOCTURN is the map of the techno night. The underground nights of the scene, checked, on one living map, with the DJs rising before everyone else. Three things it does, from the sofa to the floor.</p>
-    </div>
-    <ul class="trip rv" aria-label="The three things NOCTURN does">
-      <li><img src="triptych/01.jpg?v=cb3e5498" width="1080" height="1440" loading="lazy" decoding="async" alt="The map: tonight's techno nights on one live laser map. App screen, Warsaw tonight."></li>
-      <li><img src="triptych/02.jpg?v=87ffe296" width="1080" height="1440" loading="lazy" decoding="async" alt="Rising DJs: the selectors rising fastest in your city. App screen, demo ranking."></li>
-      <li><img src="triptych/03-drop.jpg?v=f50f16a5" width="1080" height="1440" loading="lazy" decoding="async" alt="Drop your rave: snap the flyer, Luna reads it, a person checks it, it's on the map."></li>
-    </ul>
-  </div>
-</section>
 
 <!-- FEATURES -->
 <section class="features" id="features" aria-labelledby="features-title">
   <div class="wrap">
-    <h2 id="features-title" class="eyebrow" style="margin:0">Inside the app · Real screens, demo data</h2>
+    <div class="sec-head rv" style="margin-bottom:0">
+      <span class="eyebrow">The fix · Real screens, demo data</span>
+      <h2 id="features-title" class="h2 cond">One map.<br>The whole <span class="acc">night.</span></h2>
+      <p class="lede">The underground nights of the scene, checked, on one living map, with the DJs rising before everyone else.</p>
+    </div>
 
     <article class="feat">
-      <div class="feat-copy rv">
-        <span class="eyebrow"><span class="dot"></span>Tonight</span>
-        <h3 class="h3 cond">A living<br>laser <span class="acc">map.</span></h3>
-        <p>Open the app at 23:00. The city is black, and the dots heat up where the night is going. Tap a club and its lasers fire. Pull up the sheet: on now, starting soon, later, afters. Pinch out and every city in Europe is one laser, beating on the same tempo.</p>
-        <div class="chips"><span class="hot">130 BPM</span><span>Night slider 22:00 → 08:00</span><span>Zoom to Europe</span><span>Meet me here</span></div>
-      </div>
-      <div class="stage rv"><img class="creative" src="triptych/ad-berlin.jpg?v=0ede25d7" width="1080" height="1350" loading="lazy" decoding="async" alt="Berlin drawn in dots with one red hot spot: Where is the rave?"></div>
-    </article>
-
-    <article class="feat flip">
       <div class="feat-copy rv">
         <span class="eyebrow">The night page</span>
         <h3 class="h3 cond">Checked,<br>not <span class="acc">guessed.</span></h3>
@@ -559,17 +549,6 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <div class="chips"><span>Source on every night</span><span>Doors open in 30 min</span><span>Laser scene when there's no photo</span></div>
       </div>
       <div class="stage rv"><img class="creative" src="triptych/night-page.jpg?v=66d47d89" width="1080" height="1440" loading="lazy" decoding="async" alt="The night page: doors, last entry, line-up, price, and where the night comes from. App screen, demo night."></div>
-    </article>
-
-    <article class="feat">
-      <div class="feat-copy rv">
-        <span class="eyebrow"><span class="dot"></span>Emerging DJs</span>
-        <h3 class="h3 cond">Hear them<br><span class="acc">first.</span></h3>
-        <p>The ▮&nbsp;RISING badge in line-ups. NEXT SIGNAL, the five selectors rising fastest in your city, recalculated every hour. EARLY EAR, the proof you heard them before everyone. Rising is earned with real dates, real rooms and a real crowd. It is never bought.</p>
-        <div class="chips"><span class="hot">▮ RISING</span><span class="hot">NEXT SIGNAL</span><span class="hot">EARLY EAR</span><span>3 dates in 90 days to qualify</span></div>
-        <div class="feat-quote">Followers don't decide who's heard.</div>
-      </div>
-      <div class="stage rv"><img class="creative" src="triptych/02.jpg?v=87ffe296" width="1080" height="1440" loading="lazy" decoding="async" alt="Hear them first: the selectors rising fastest in your city. App screen, demo ranking."></div>
     </article>
 
     <article class="feat flip">
@@ -584,27 +563,6 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
 
     <article class="feat">
       <div class="feat-copy rv">
-        <span class="eyebrow"><span class="dot"></span>Phone down</span>
-        <h3 class="h3 cond">Eyes up.<br>Phone <span class="acc">down.</span></h3>
-        <p>A night-out app that tells you to put your phone away. Tap I'm in: the screen goes dark red with three things kept for the night. A meeting point for your crew. LEAVE BY: pick your time, we buzz you 20 minutes before. SOS and the country's emergency numbers, even offline.</p>
-        <div class="chips"><span>Meet point</span><span>Leave by</span><span class="hot">SOS offline</span></div>
-        <div class="feat-quote">The phone never goes on the floor.</div>
-      </div>
-      <div class="stage rv"><img class="creative" src="triptych/03.jpg?v=4949133b" width="1080" height="1440" loading="lazy" decoding="async" alt="Eyes up. Phone down: meeting point, leave-by alarm, SOS offline."></div>
-    </article>
-
-    <article class="feat flip">
-      <div class="feat-copy rv">
-        <span class="eyebrow">Your night</span>
-        <h3 class="h3 cond">Proof you<br>were <span class="acc">there.</span></h3>
-        <p>At 6 a.m. you take the phone back out. Your night is waiting: the club, the selectors you heard, the time in and out, sized for your story. Ask a DJ "what was that track?" straight from the card.</p>
-        <div class="chips"><span>Story format</span><span class="hot">Early ear</span><span>What was that track?</span></div>
-      </div>
-      <div class="stage rv"><img class="creative" src="triptych/your-night.jpg?v=d6a06e28" width="1080" height="1440" loading="lazy" decoding="async" alt="Your night: the card to share the morning after. App screen, demo night."></div>
-    </article>
-
-    <article class="feat">
-      <div class="feat-copy rv">
         <span class="eyebrow"><span class="dot"></span>Drop your rave</span>
         <h3 class="h3 cond">No rave<br>too <span class="acc">small.</span></h3>
         <p>Throwing a night? Snap the flyer, paste a link or fill it by hand. Three steps and it's sent. A person checks it before it goes on the map, so the map stays honest.</p>
@@ -612,6 +570,12 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
       </div>
       <div class="stage rv"><img class="creative" src="triptych/03-drop.jpg?v=f50f16a5" width="1080" height="1440" loading="lazy" decoding="async" alt="Drop your rave: snap the flyer, Luna reads it, a person checks it, it's on the map."></div>
     </article>
+    <ul class="mini-feats rv" aria-label="Also in the app">
+      <li><span class="k"><span class="dot"></span>TONIGHT</span><b>A living laser map.</b><p>The dots heat up where the night is going. Pinch out: all of Europe at 130 BPM.</p></li>
+      <li><span class="k">EMERGING DJS</span><b>Hear them first.</b><p>▮ RISING, NEXT SIGNAL, EARLY EAR. Earned with real dates and a real crowd, never bought.</p></li>
+      <li><span class="k">PHONE DOWN</span><b>Eyes up. Phone down.</b><p>Meeting point, leave-by alarm, SOS and emergency numbers, even offline.</p></li>
+      <li><span class="k">YOUR NIGHT</span><b>Proof you were there.</b><p>The morning after, your night as a story card. Ask the DJ for that track.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -624,13 +588,12 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
       <h2 id="djs-title" class="big cond">They heard<br><span class="acc">you.</span></h2>
       <p class="lede">You may already be on NOCTURN: we build selector profiles from the checked line-ups you played. Claim yours and see the crowd that was really there, not your follower count.</p>
     </div>
-    <div class="dj-grid">
+    <div class="dj-grid dj-row">
       <ul class="dj-points rv">
         <li><span class="ic">CLAIM</span><div><h3 class="cond">Your profile is waiting.</h3><p>Built from your line-ups. We check it's you with your Instagram or your agent, then it's yours.</p></div></li>
         <li><span class="ic">TRACK ID</span><div><h3 class="cond">What was that track?</h3><p>Ravers who were there ask. Answer once, everyone who asked gets it. Or keep it secret.</p></div></li>
         <li><span class="ic">PROOF</span><div><h3 class="cond">Crowd proof for bookers.</h3><p>Your last 90 days, the real crowd who said "I'm in", exported as a story image or as text for your press kit.</p></div></li>
       </ul>
-      <div class="stage rv"><img class="creative" src="triptych/djs.jpg?v=5b25480d" width="1080" height="1440" loading="lazy" decoding="async" alt="For selectors: claim your profile, answer track IDs, export your crowd proof. App screen, demo selector."></div>
     </div>
     <div class="never rv">
       <a class="btn btn-hot" href="https://tally.so/r/Z99WWz" target="_blank" rel="noopener">I'm a DJ, get me early <span class="arr">→</span></a>
@@ -639,44 +602,32 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
   </div>
 </section>
 
-<!-- WHY -->
-<section class="sec why" id="why" aria-labelledby="why-title">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="eyebrow">Why NOCTURN</span>
-      <h2 id="why-title" class="h2 cond">Built for<br><span class="acc">2&nbsp;a.m.</span></h2>
-      <p class="lede">With 5% battery you want three things: where, now, how far. Everything else is noise.</p>
+<!-- FAQ -->
+<section class="sec faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="sec-head rv" style="margin:0">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title" class="h3 cond" style="font-size:clamp(46px,7vw,96px)">Before the<br><span class="acc">doors.</span></h2>
     </div>
-    <div class="punch rv">
-      <div><b>Underground <span class="acc">only.</span></b><span>Techno and electronic nights. No brunches, no stand-up, no stadium tours.</span></div>
-      <div><b>Never <span class="acc">bought.</span></b><span>Paying gives tools, never visibility. Followers don't decide who's heard.</span></div>
-      <div><b>Every night <span class="acc">sourced.</span></b><span>Where it comes from and when it was checked, on every single night.</span></div>
+    <div class="qa rv">
+      <details><summary>Is it free?</summary><p>Yes. NOCTURN is free for ravers, always. Later, DJs will be able to get extra tools with DJ Pro. Paying never buys visibility or a place in any ranking.</p></details>
+      <details><summary>When can I get it?</summary><p>The app is built and being tested right now. It's coming to the App Store and to Google Play. People on the waitlist hear first when it opens, on both.</p></details>
+      <details><summary>Which cities?</summary><p>We're starting with the underground scene in a few European cities and growing city by city. Tell us where you dance in the form, it decides where the map grows next.</p></details>
+      <details><summary>How does a DJ become RISING?</summary><p>With real nights: at least 3 dates in 90 days, the rooms played and the ravers who said "I'm in". The formula is public in the app. Followers and money don't count.</p></details>
     </div>
-    <div class="table-scroll rv" role="region" aria-label="NOCTURN compared with other ways to find a night" tabindex="0">
-      <table class="vs">
-        <thead><tr><th scope="col">What you need at 23:00</th><th scope="col">Instagram</th><th scope="col">Club websites</th><th scope="col">Big event apps</th><th scope="col" class="us">NOCTURN</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Every night of the scene in one place</th><td><span class="n">✕</span>Scattered across accounts</td><td><span class="n">✕</span>One club per site</td><td><span class="n">~</span>Mixed with everything else</td><td class="us"><span class="y">●</span>One map</td></tr>
-          <tr><th scope="row">Underground techno only</th><td><span class="n">✕</span></td><td><span class="n">~</span>Per club</td><td><span class="n">✕</span>Concerts, brunches, all of it</td><td class="us"><span class="y">●</span>Only the scene</td></tr>
-          <tr><th scope="row">Source and last check shown</th><td><span class="n">✕</span></td><td><span class="n">~</span>If it's up to date</td><td><span class="n">✕</span></td><td class="us"><span class="y">●</span>On every night</td></tr>
-          <tr><th scope="row">What's on right now, near you</th><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td><span class="n">~</span>A list</td><td class="us"><span class="y">●</span>A live map at 130 BPM</td></tr>
-          <tr><th scope="row">Emerging DJs surfaced fairly</th><td><span class="n">✕</span>Reach follows followers and ads</td><td><span class="n">✕</span></td><td><span class="n">✕</span>Ranked by popularity</td><td class="us"><span class="y">●</span>Real dates and real crowd, never bought</td></tr>
-          <tr><th scope="row">Lets you put the phone down</th><td><span class="n">✕</span>Built to keep you scrolling</td><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td class="us"><span class="y">●</span>Phone down mode, SOS offline</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="vs-note">Comparison of how each option works in general, not of any single product.</p>
   </div>
 </section>
 
 <!-- JOIN: three doors -->
 <section class="sec join has-photo" id="join" aria-labelledby="join-title">
-  <div class="photo-bg" aria-hidden="true"><img src="photos/club-bars.jpg?v=30b86c74" alt="" loading="lazy" decoding="async" style="object-position:50% 35%"></div>
+  <div class="photo-bg" aria-hidden="true"><img src="photos/crowd-hands.jpg?v=51128bfa" alt="" loading="lazy" decoding="async" style="object-position:50% 70%"></div>
+  <canvas id="finalLasers" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="sec-head rv">
+      <span class="bigluna"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" aria-hidden="true"><g fill="#EFEBE4"><circle cx="175.3" cy="91.3" r="3.78"/><circle cx="182.2" cy="84.7" r="3.61"/><circle cx="188.8" cy="78.4" r="3.43"/><circle cx="195.1" cy="72.4" r="3.26"/><circle cx="201.1" cy="66.5" r="3.08"/><circle cx="206.7" cy="60.9" r="2.91"/><circle cx="212.0" cy="55.5" r="2.73"/><circle cx="217.0" cy="50.3" r="2.56"/><circle cx="221.6" cy="45.4" r="2.38"/><circle cx="226.0" cy="40.7" r="2.21"/><circle cx="230.0" cy="36.2" r="2.03"/><circle cx="233.6" cy="31.9" r="1.86"/><circle cx="237.0" cy="27.8" r="1.68"/><circle cx="240.0" cy="24.0" r="1.50"/><circle cx="186.6" cy="106.5" r="3.78"/><circle cx="196.7" cy="103.6" r="3.61"/><circle cx="206.3" cy="101.1" r="3.43"/><circle cx="215.2" cy="99.1" r="3.26"/><circle cx="223.6" cy="97.6" r="3.08"/><circle cx="231.5" cy="96.5" r="2.91"/><circle cx="238.8" cy="96.0" r="2.73"/><circle cx="245.5" cy="96.0" r="2.56"/><circle cx="251.6" cy="96.4" r="2.38"/><circle cx="257.2" cy="97.3" r="2.21"/><circle cx="262.3" cy="98.8" r="2.03"/><circle cx="266.7" cy="100.7" r="1.86"/><circle cx="270.6" cy="103.1" r="1.68"/><circle cx="274.0" cy="106.0" r="1.50"/><circle cx="187.0" cy="126.5" r="3.78"/><circle cx="197.3" cy="129.3" r="3.61"/><circle cx="207.0" cy="132.5" r="3.43"/><circle cx="216.1" cy="136.1" r="3.26"/><circle cx="224.5" cy="140.0" r="3.08"/><circle cx="232.3" cy="144.3" r="2.91"/><circle cx="239.5" cy="149.0" r="2.73"/><circle cx="246.0" cy="154.0" r="2.56"/><circle cx="251.9" cy="159.4" r="2.38"/><circle cx="257.2" cy="165.2" r="2.21"/><circle cx="261.9" cy="171.4" r="2.03"/><circle cx="265.9" cy="177.9" r="1.86"/><circle cx="269.3" cy="184.8" r="1.68"/><circle cx="272.0" cy="192.0" r="1.50"/><circle cx="175.2" cy="146.1" r="3.78"/><circle cx="183.8" cy="154.3" r="3.61"/><circle cx="191.8" cy="162.6" r="3.43"/><circle cx="199.2" cy="171.1" r="3.26"/><circle cx="206.0" cy="179.8" r="3.08"/><circle cx="212.2" cy="188.6" r="2.91"/><circle cx="217.8" cy="197.5" r="2.73"/><circle cx="222.7" cy="206.6" r="2.56"/><circle cx="227.1" cy="215.8" r="2.38"/><circle cx="230.9" cy="225.1" r="2.21"/><circle cx="234.1" cy="234.6" r="2.03"/><circle cx="236.7" cy="244.3" r="1.86"/><circle cx="238.6" cy="254.1" r="1.68"/><circle cx="240.0" cy="264.0" r="1.50"/><circle cx="124.7" cy="91.3" r="3.78"/><circle cx="117.8" cy="84.7" r="3.61"/><circle cx="111.2" cy="78.4" r="3.43"/><circle cx="104.9" cy="72.4" r="3.26"/><circle cx="98.9" cy="66.5" r="3.08"/><circle cx="93.3" cy="60.9" r="2.91"/><circle cx="88.0" cy="55.5" r="2.73"/><circle cx="83.0" cy="50.3" r="2.56"/><circle cx="78.4" cy="45.4" r="2.38"/><circle cx="74.0" cy="40.7" r="2.21"/><circle cx="70.0" cy="36.2" r="2.03"/><circle cx="66.4" cy="31.9" r="1.86"/><circle cx="63.0" cy="27.8" r="1.68"/><circle cx="60.0" cy="24.0" r="1.50"/><circle cx="113.4" cy="106.5" r="3.78"/><circle cx="103.3" cy="103.6" r="3.61"/><circle cx="93.7" cy="101.1" r="3.43"/><circle cx="84.8" cy="99.1" r="3.26"/><circle cx="76.4" cy="97.6" r="3.08"/><circle cx="68.5" cy="96.5" r="2.91"/><circle cx="61.2" cy="96.0" r="2.73"/><circle cx="54.5" cy="96.0" r="2.56"/><circle cx="48.4" cy="96.4" r="2.38"/><circle cx="42.8" cy="97.3" r="2.21"/><circle cx="37.7" cy="98.8" r="2.03"/><circle cx="33.3" cy="100.7" r="1.86"/><circle cx="29.4" cy="103.1" r="1.68"/><circle cx="26.0" cy="106.0" r="1.50"/><circle cx="113.0" cy="126.5" r="3.78"/><circle cx="102.7" cy="129.3" r="3.61"/><circle cx="93.0" cy="132.5" r="3.43"/><circle cx="83.9" cy="136.1" r="3.26"/><circle cx="75.5" cy="140.0" r="3.08"/><circle cx="67.7" cy="144.3" r="2.91"/><circle cx="60.5" cy="149.0" r="2.73"/><circle cx="54.0" cy="154.0" r="2.56"/><circle cx="48.1" cy="159.4" r="2.38"/><circle cx="42.8" cy="165.2" r="2.21"/><circle cx="38.1" cy="171.4" r="2.03"/><circle cx="34.1" cy="177.9" r="1.86"/><circle cx="30.7" cy="184.8" r="1.68"/><circle cx="28.0" cy="192.0" r="1.50"/><circle cx="124.8" cy="146.1" r="3.78"/><circle cx="116.2" cy="154.3" r="3.61"/><circle cx="108.2" cy="162.6" r="3.43"/><circle cx="100.8" cy="171.1" r="3.26"/><circle cx="94.0" cy="179.8" r="3.08"/><circle cx="87.8" cy="188.6" r="2.91"/><circle cx="82.2" cy="197.5" r="2.73"/><circle cx="77.3" cy="206.6" r="2.56"/><circle cx="72.9" cy="215.8" r="2.38"/><circle cx="69.1" cy="225.1" r="2.21"/><circle cx="65.9" cy="234.6" r="2.03"/><circle cx="63.3" cy="244.3" r="1.86"/><circle cx="61.4" cy="254.1" r="1.68"/><circle cx="60.0" cy="264.0" r="1.50"/><circle cx="120.4" cy="134.1" r="4.35"/><circle cx="130.5" cy="134.1" r="3.60"/><circle cx="140.6" cy="134.1" r="2.88"/><circle cx="150.7" cy="134.1" r="2.19"/><circle cx="110.2" cy="144.2" r="4.84"/><circle cx="120.4" cy="144.2" r="4.13"/><circle cx="130.5" cy="144.2" r="3.36"/><circle cx="140.6" cy="144.2" r="2.59"/><circle cx="100.1" cy="154.4" r="4.84"/><circle cx="110.2" cy="154.4" r="4.83"/><circle cx="120.4" cy="154.4" r="4.03"/><circle cx="130.5" cy="154.4" r="3.24"/><circle cx="140.6" cy="154.4" r="2.44"/><circle cx="100.1" cy="164.5" r="4.84"/><circle cx="110.2" cy="164.5" r="4.84"/><circle cx="120.4" cy="164.5" r="4.05"/><circle cx="130.5" cy="164.5" r="3.26"/><circle cx="140.6" cy="164.5" r="2.47"/><circle cx="100.1" cy="174.6" r="4.84"/><circle cx="110.2" cy="174.6" r="4.84"/><circle cx="120.4" cy="174.6" r="4.18"/><circle cx="130.5" cy="174.6" r="3.41"/><circle cx="140.6" cy="174.6" r="2.66"/><circle cx="150.7" cy="174.6" r="1.91"/><circle cx="100.1" cy="184.7" r="4.84"/><circle cx="110.2" cy="184.7" r="4.84"/><circle cx="120.4" cy="184.7" r="4.43"/><circle cx="130.5" cy="184.7" r="3.69"/><circle cx="140.6" cy="184.7" r="2.98"/><circle cx="150.7" cy="184.7" r="2.31"/><circle cx="100.1" cy="194.8" r="4.84"/><circle cx="110.2" cy="194.8" r="4.84"/><circle cx="120.4" cy="194.8" r="4.76"/><circle cx="130.5" cy="194.8" r="4.08"/><circle cx="140.6" cy="194.8" r="3.43"/><circle cx="150.7" cy="194.8" r="2.83"/><circle cx="160.8" cy="194.8" r="2.31"/><circle cx="171.0" cy="194.8" r="1.90"/><circle cx="100.1" cy="205.0" r="4.84"/><circle cx="110.2" cy="205.0" r="4.84"/><circle cx="120.4" cy="205.0" r="4.84"/><circle cx="130.5" cy="205.0" r="4.55"/><circle cx="140.6" cy="205.0" r="3.95"/><circle cx="150.7" cy="205.0" r="3.42"/><circle cx="160.8" cy="205.0" r="2.97"/><circle cx="171.0" cy="205.0" r="2.63"/><circle cx="181.1" cy="205.0" r="2.44"/><circle cx="191.2" cy="205.0" r="2.41"/><circle cx="201.3" cy="205.0" r="2.54"/><circle cx="100.1" cy="215.1" r="4.84"/><circle cx="110.2" cy="215.1" r="4.84"/><circle cx="120.4" cy="215.1" r="4.84"/><circle cx="130.5" cy="215.1" r="4.84"/><circle cx="140.6" cy="215.1" r="4.54"/><circle cx="150.7" cy="215.1" r="4.07"/><circle cx="160.8" cy="215.1" r="3.68"/><circle cx="171.0" cy="215.1" r="3.39"/><circle cx="181.1" cy="215.1" r="3.23"/><circle cx="191.2" cy="215.1" r="3.20"/><circle cx="201.3" cy="215.1" r="3.32"/><circle cx="110.2" cy="225.2" r="4.84"/><circle cx="120.4" cy="225.2" r="4.84"/><circle cx="130.5" cy="225.2" r="4.84"/><circle cx="140.6" cy="225.2" r="4.84"/><circle cx="150.7" cy="225.2" r="4.75"/><circle cx="160.8" cy="225.2" r="4.41"/><circle cx="171.0" cy="225.2" r="4.16"/><circle cx="181.1" cy="225.2" r="4.02"/><circle cx="191.2" cy="225.2" r="4.00"/><circle cx="120.4" cy="235.3" r="4.84"/><circle cx="130.5" cy="235.3" r="4.84"/><circle cx="140.6" cy="235.3" r="4.84"/><circle cx="150.7" cy="235.3" r="4.84"/><circle cx="160.8" cy="235.3" r="4.84"/><circle cx="171.0" cy="235.3" r="4.84"/><circle cx="181.1" cy="235.3" r="4.81"/><circle cx="129.1" cy="79.1" r="4.84"/><circle cx="139.2" cy="79.1" r="4.84"/><circle cx="149.4" cy="79.1" r="4.84"/><circle cx="159.5" cy="79.1" r="4.84"/><circle cx="169.6" cy="79.1" r="4.84"/><circle cx="149.4" cy="89.2" r="4.84"/><circle cx="149.4" cy="99.4" r="4.84"/><circle cx="179.7" cy="99.4" r="4.84"/><circle cx="129.1" cy="109.5" r="4.84"/><circle cx="139.2" cy="109.5" r="4.84"/><circle cx="149.4" cy="109.5" r="4.84"/><circle cx="159.5" cy="109.5" r="4.84"/><circle cx="169.6" cy="109.5" r="4.84"/><circle cx="129.1" cy="119.6" r="4.84"/><circle cx="139.2" cy="119.6" r="4.84"/><circle cx="149.4" cy="119.6" r="4.84"/><circle cx="159.5" cy="119.6" r="4.84"/><circle cx="169.6" cy="119.6" r="4.84"/><circle cx="149.4" cy="129.7" r="4.84"/></g><g fill="#FF3B1F" class="luna-eyes"><path d="M154 104 L176 88 L173 100 Z"/><path d="M146 104 L124 88 L127 100 Z"/></g></svg></span>
       <span class="eyebrow"><span class="dot"></span>The waitlist · iOS & Android</span>
-      <h2 id="join-title" class="h2 cond">Pick your<br><span class="acc">door.</span></h2>
-      <p class="lede">Leave your email and you'll be among the first on the map. Then, if you have two minutes, tell us more through your door.</p>
+      <h2 id="join-title" class="h2 cond">Find it here.<br><span class="acc">Lose yourself there.</span></h2>
+      <p class="lede">Leave your email and be on the map the night it opens. Then pick your door and, if you have two minutes, tell us more.</p>
     </div>
     <div class="wl-panel rv" id="join-form">
       <form class="wl wl-big" data-source="join" novalidate>
@@ -691,16 +642,9 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <div class="door-top">
         <span class="who">RAVERS</span>
         <h3 class="cond">Find the rave tonight.</h3>
-        <ul>
-          <li>Every night of the scene on one live map</li>
-          <li>Hear the rising DJs before the posters</li>
-          <li>Phone down mode and your night the morning after</li>
-          <li>Free for ravers. Always.</li>
-        </ul>
         </div>
         <div class="door-stub">
           <div class="admit"><span>ADMIT ONE</span><span>WAITLIST · RAVERS</span></div>
-          <div class="bar" aria-hidden="true"></div>
         <a class="btn btn-hot" href="#join-form" data-aud="raver">Join as a raver <span class="arr">→</span></a>
         <a class="foot" href="https://tally.so/r/X5592Y" target="_blank" rel="noopener">TELL US MORE · 2 MIN SURVEY ↗</a>
         </div>
@@ -709,16 +653,9 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <div class="door-top">
         <span class="who">DJS &amp; ARTISTS</span>
         <h3 class="cond">Get heard on your real crowd.</h3>
-        <ul>
-          <li>Claim the profile built from your line-ups</li>
-          <li>Answer track ID requests once, for everyone</li>
-          <li>Export your crowd proof for bookers</li>
-          <li>Free. Paying never moves you up a list.</li>
-        </ul>
         </div>
         <div class="door-stub">
           <div class="admit"><span>ADMIT ONE</span><span>WAITLIST · DJS</span></div>
-          <div class="bar" aria-hidden="true"></div>
         <a class="btn btn-ink" href="#join-form" data-aud="dj">Join as a DJ <span class="arr">→</span></a>
         <a class="foot" href="https://tally.so/r/Z99WWz" target="_blank" rel="noopener">TELL US MORE · 2 MIN SURVEY ↗</a>
         </div>
@@ -727,56 +664,14 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <div class="door-top">
         <span class="who">ORGANISERS · CLUBS · COLLECTIVES</span>
         <h3 class="cond">Put your nights on the map.</h3>
-        <ul>
-          <li>Be on the map for free</li>
-          <li>Drop your rave: flyer, link or by hand</li>
-          <li>Claim your club page</li>
-          <li>Every night shows you as the source</li>
-        </ul>
         </div>
         <div class="door-stub">
           <div class="admit"><span>ADMIT ONE</span><span>WAITLIST · ORGANISERS</span></div>
-          <div class="bar" aria-hidden="true"></div>
         <a class="btn btn-ink" href="#join-form" data-aud="organiser">Join as an organiser <span class="arr">→</span></a>
         <a class="foot" href="https://tally.so/r/Z99WAa" target="_blank" rel="noopener">TELL US MORE · 2 MIN SURVEY ↗</a>
         </div>
       </article>
     </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="sec faq" id="faq" aria-labelledby="faq-title">
-  <div class="wrap faq-grid">
-    <div class="sec-head rv" style="margin:0">
-      <span class="eyebrow">FAQ</span>
-      <h2 id="faq-title" class="h3 cond" style="font-size:clamp(46px,7vw,96px)">Before the<br><span class="acc">doors.</span></h2>
-    </div>
-    <div class="qa rv">
-      <details><summary>Is it free?</summary><p>Yes. NOCTURN is free for ravers, always. Later, DJs will be able to get extra tools with DJ Pro. Paying never buys visibility or a place in any ranking.</p></details>
-      <details><summary>When can I get it?</summary><p>The app is built and being tested on iPhone right now. It isn't on the App Store yet. People on the waitlist hear first when it opens.</p></details>
-      <details><summary>iPhone or Android?</summary><p>Both. NOCTURN is coming to the App Store and to Google Play. Tell us in the form which phone you use: the waitlist gets it first on both.</p></details>
-      <details><summary>Which cities?</summary><p>We're starting with the underground scene in a few European cities and growing city by city. Tell us where you dance in the form, it decides where the map grows next.</p></details>
-      <details><summary>Where do the nights come from?</summary><p>From the clubs' own agendas, from organisers, and from the community through Drop your rave. Every night shows its source and when it was last checked, and community drops are reviewed by a person before they go live.</p></details>
-      <details><summary>How does a DJ become RISING?</summary><p>With real nights: at least 3 dates in 90 days, the rooms played and the ravers who said "I'm in". The formula is public in the app. Followers and money don't count.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-<section class="sec final" aria-labelledby="final-title">
-  <div class="photo-bg" aria-hidden="true"><img src="photos/crowd-hands.jpg?v=51128bfa" alt="" loading="lazy" decoding="async" style="object-position:50% 70%"></div>
-  <canvas id="finalLasers" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <span class="bigluna"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" aria-hidden="true"><g fill="#EFEBE4"><circle cx="175.3" cy="91.3" r="3.78"/><circle cx="182.2" cy="84.7" r="3.61"/><circle cx="188.8" cy="78.4" r="3.43"/><circle cx="195.1" cy="72.4" r="3.26"/><circle cx="201.1" cy="66.5" r="3.08"/><circle cx="206.7" cy="60.9" r="2.91"/><circle cx="212.0" cy="55.5" r="2.73"/><circle cx="217.0" cy="50.3" r="2.56"/><circle cx="221.6" cy="45.4" r="2.38"/><circle cx="226.0" cy="40.7" r="2.21"/><circle cx="230.0" cy="36.2" r="2.03"/><circle cx="233.6" cy="31.9" r="1.86"/><circle cx="237.0" cy="27.8" r="1.68"/><circle cx="240.0" cy="24.0" r="1.50"/><circle cx="186.6" cy="106.5" r="3.78"/><circle cx="196.7" cy="103.6" r="3.61"/><circle cx="206.3" cy="101.1" r="3.43"/><circle cx="215.2" cy="99.1" r="3.26"/><circle cx="223.6" cy="97.6" r="3.08"/><circle cx="231.5" cy="96.5" r="2.91"/><circle cx="238.8" cy="96.0" r="2.73"/><circle cx="245.5" cy="96.0" r="2.56"/><circle cx="251.6" cy="96.4" r="2.38"/><circle cx="257.2" cy="97.3" r="2.21"/><circle cx="262.3" cy="98.8" r="2.03"/><circle cx="266.7" cy="100.7" r="1.86"/><circle cx="270.6" cy="103.1" r="1.68"/><circle cx="274.0" cy="106.0" r="1.50"/><circle cx="187.0" cy="126.5" r="3.78"/><circle cx="197.3" cy="129.3" r="3.61"/><circle cx="207.0" cy="132.5" r="3.43"/><circle cx="216.1" cy="136.1" r="3.26"/><circle cx="224.5" cy="140.0" r="3.08"/><circle cx="232.3" cy="144.3" r="2.91"/><circle cx="239.5" cy="149.0" r="2.73"/><circle cx="246.0" cy="154.0" r="2.56"/><circle cx="251.9" cy="159.4" r="2.38"/><circle cx="257.2" cy="165.2" r="2.21"/><circle cx="261.9" cy="171.4" r="2.03"/><circle cx="265.9" cy="177.9" r="1.86"/><circle cx="269.3" cy="184.8" r="1.68"/><circle cx="272.0" cy="192.0" r="1.50"/><circle cx="175.2" cy="146.1" r="3.78"/><circle cx="183.8" cy="154.3" r="3.61"/><circle cx="191.8" cy="162.6" r="3.43"/><circle cx="199.2" cy="171.1" r="3.26"/><circle cx="206.0" cy="179.8" r="3.08"/><circle cx="212.2" cy="188.6" r="2.91"/><circle cx="217.8" cy="197.5" r="2.73"/><circle cx="222.7" cy="206.6" r="2.56"/><circle cx="227.1" cy="215.8" r="2.38"/><circle cx="230.9" cy="225.1" r="2.21"/><circle cx="234.1" cy="234.6" r="2.03"/><circle cx="236.7" cy="244.3" r="1.86"/><circle cx="238.6" cy="254.1" r="1.68"/><circle cx="240.0" cy="264.0" r="1.50"/><circle cx="124.7" cy="91.3" r="3.78"/><circle cx="117.8" cy="84.7" r="3.61"/><circle cx="111.2" cy="78.4" r="3.43"/><circle cx="104.9" cy="72.4" r="3.26"/><circle cx="98.9" cy="66.5" r="3.08"/><circle cx="93.3" cy="60.9" r="2.91"/><circle cx="88.0" cy="55.5" r="2.73"/><circle cx="83.0" cy="50.3" r="2.56"/><circle cx="78.4" cy="45.4" r="2.38"/><circle cx="74.0" cy="40.7" r="2.21"/><circle cx="70.0" cy="36.2" r="2.03"/><circle cx="66.4" cy="31.9" r="1.86"/><circle cx="63.0" cy="27.8" r="1.68"/><circle cx="60.0" cy="24.0" r="1.50"/><circle cx="113.4" cy="106.5" r="3.78"/><circle cx="103.3" cy="103.6" r="3.61"/><circle cx="93.7" cy="101.1" r="3.43"/><circle cx="84.8" cy="99.1" r="3.26"/><circle cx="76.4" cy="97.6" r="3.08"/><circle cx="68.5" cy="96.5" r="2.91"/><circle cx="61.2" cy="96.0" r="2.73"/><circle cx="54.5" cy="96.0" r="2.56"/><circle cx="48.4" cy="96.4" r="2.38"/><circle cx="42.8" cy="97.3" r="2.21"/><circle cx="37.7" cy="98.8" r="2.03"/><circle cx="33.3" cy="100.7" r="1.86"/><circle cx="29.4" cy="103.1" r="1.68"/><circle cx="26.0" cy="106.0" r="1.50"/><circle cx="113.0" cy="126.5" r="3.78"/><circle cx="102.7" cy="129.3" r="3.61"/><circle cx="93.0" cy="132.5" r="3.43"/><circle cx="83.9" cy="136.1" r="3.26"/><circle cx="75.5" cy="140.0" r="3.08"/><circle cx="67.7" cy="144.3" r="2.91"/><circle cx="60.5" cy="149.0" r="2.73"/><circle cx="54.0" cy="154.0" r="2.56"/><circle cx="48.1" cy="159.4" r="2.38"/><circle cx="42.8" cy="165.2" r="2.21"/><circle cx="38.1" cy="171.4" r="2.03"/><circle cx="34.1" cy="177.9" r="1.86"/><circle cx="30.7" cy="184.8" r="1.68"/><circle cx="28.0" cy="192.0" r="1.50"/><circle cx="124.8" cy="146.1" r="3.78"/><circle cx="116.2" cy="154.3" r="3.61"/><circle cx="108.2" cy="162.6" r="3.43"/><circle cx="100.8" cy="171.1" r="3.26"/><circle cx="94.0" cy="179.8" r="3.08"/><circle cx="87.8" cy="188.6" r="2.91"/><circle cx="82.2" cy="197.5" r="2.73"/><circle cx="77.3" cy="206.6" r="2.56"/><circle cx="72.9" cy="215.8" r="2.38"/><circle cx="69.1" cy="225.1" r="2.21"/><circle cx="65.9" cy="234.6" r="2.03"/><circle cx="63.3" cy="244.3" r="1.86"/><circle cx="61.4" cy="254.1" r="1.68"/><circle cx="60.0" cy="264.0" r="1.50"/><circle cx="120.4" cy="134.1" r="4.35"/><circle cx="130.5" cy="134.1" r="3.60"/><circle cx="140.6" cy="134.1" r="2.88"/><circle cx="150.7" cy="134.1" r="2.19"/><circle cx="110.2" cy="144.2" r="4.84"/><circle cx="120.4" cy="144.2" r="4.13"/><circle cx="130.5" cy="144.2" r="3.36"/><circle cx="140.6" cy="144.2" r="2.59"/><circle cx="100.1" cy="154.4" r="4.84"/><circle cx="110.2" cy="154.4" r="4.83"/><circle cx="120.4" cy="154.4" r="4.03"/><circle cx="130.5" cy="154.4" r="3.24"/><circle cx="140.6" cy="154.4" r="2.44"/><circle cx="100.1" cy="164.5" r="4.84"/><circle cx="110.2" cy="164.5" r="4.84"/><circle cx="120.4" cy="164.5" r="4.05"/><circle cx="130.5" cy="164.5" r="3.26"/><circle cx="140.6" cy="164.5" r="2.47"/><circle cx="100.1" cy="174.6" r="4.84"/><circle cx="110.2" cy="174.6" r="4.84"/><circle cx="120.4" cy="174.6" r="4.18"/><circle cx="130.5" cy="174.6" r="3.41"/><circle cx="140.6" cy="174.6" r="2.66"/><circle cx="150.7" cy="174.6" r="1.91"/><circle cx="100.1" cy="184.7" r="4.84"/><circle cx="110.2" cy="184.7" r="4.84"/><circle cx="120.4" cy="184.7" r="4.43"/><circle cx="130.5" cy="184.7" r="3.69"/><circle cx="140.6" cy="184.7" r="2.98"/><circle cx="150.7" cy="184.7" r="2.31"/><circle cx="100.1" cy="194.8" r="4.84"/><circle cx="110.2" cy="194.8" r="4.84"/><circle cx="120.4" cy="194.8" r="4.76"/><circle cx="130.5" cy="194.8" r="4.08"/><circle cx="140.6" cy="194.8" r="3.43"/><circle cx="150.7" cy="194.8" r="2.83"/><circle cx="160.8" cy="194.8" r="2.31"/><circle cx="171.0" cy="194.8" r="1.90"/><circle cx="100.1" cy="205.0" r="4.84"/><circle cx="110.2" cy="205.0" r="4.84"/><circle cx="120.4" cy="205.0" r="4.84"/><circle cx="130.5" cy="205.0" r="4.55"/><circle cx="140.6" cy="205.0" r="3.95"/><circle cx="150.7" cy="205.0" r="3.42"/><circle cx="160.8" cy="205.0" r="2.97"/><circle cx="171.0" cy="205.0" r="2.63"/><circle cx="181.1" cy="205.0" r="2.44"/><circle cx="191.2" cy="205.0" r="2.41"/><circle cx="201.3" cy="205.0" r="2.54"/><circle cx="100.1" cy="215.1" r="4.84"/><circle cx="110.2" cy="215.1" r="4.84"/><circle cx="120.4" cy="215.1" r="4.84"/><circle cx="130.5" cy="215.1" r="4.84"/><circle cx="140.6" cy="215.1" r="4.54"/><circle cx="150.7" cy="215.1" r="4.07"/><circle cx="160.8" cy="215.1" r="3.68"/><circle cx="171.0" cy="215.1" r="3.39"/><circle cx="181.1" cy="215.1" r="3.23"/><circle cx="191.2" cy="215.1" r="3.20"/><circle cx="201.3" cy="215.1" r="3.32"/><circle cx="110.2" cy="225.2" r="4.84"/><circle cx="120.4" cy="225.2" r="4.84"/><circle cx="130.5" cy="225.2" r="4.84"/><circle cx="140.6" cy="225.2" r="4.84"/><circle cx="150.7" cy="225.2" r="4.75"/><circle cx="160.8" cy="225.2" r="4.41"/><circle cx="171.0" cy="225.2" r="4.16"/><circle cx="181.1" cy="225.2" r="4.02"/><circle cx="191.2" cy="225.2" r="4.00"/><circle cx="120.4" cy="235.3" r="4.84"/><circle cx="130.5" cy="235.3" r="4.84"/><circle cx="140.6" cy="235.3" r="4.84"/><circle cx="150.7" cy="235.3" r="4.84"/><circle cx="160.8" cy="235.3" r="4.84"/><circle cx="171.0" cy="235.3" r="4.84"/><circle cx="181.1" cy="235.3" r="4.81"/><circle cx="129.1" cy="79.1" r="4.84"/><circle cx="139.2" cy="79.1" r="4.84"/><circle cx="149.4" cy="79.1" r="4.84"/><circle cx="159.5" cy="79.1" r="4.84"/><circle cx="169.6" cy="79.1" r="4.84"/><circle cx="149.4" cy="89.2" r="4.84"/><circle cx="149.4" cy="99.4" r="4.84"/><circle cx="179.7" cy="99.4" r="4.84"/><circle cx="129.1" cy="109.5" r="4.84"/><circle cx="139.2" cy="109.5" r="4.84"/><circle cx="149.4" cy="109.5" r="4.84"/><circle cx="159.5" cy="109.5" r="4.84"/><circle cx="169.6" cy="109.5" r="4.84"/><circle cx="129.1" cy="119.6" r="4.84"/><circle cx="139.2" cy="119.6" r="4.84"/><circle cx="149.4" cy="119.6" r="4.84"/><circle cx="159.5" cy="119.6" r="4.84"/><circle cx="169.6" cy="119.6" r="4.84"/><circle cx="149.4" cy="129.7" r="4.84"/></g><g fill="#FF3B1F" class="luna-eyes"><path d="M154 104 L176 88 L173 100 Z"/><path d="M146 104 L124 88 L127 100 Z"/></g></svg></span>
-    <h2 id="final-title" class="h2 cond">Find it here.<br><span class="acc">Lose yourself there.</span></h2>
-    <p class="lede">Get on the list. Be on the map the night it opens.</p>
-    <form class="wl" data-source="final" novalidate>
-            <div class="wl-row"><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="your@email.com" aria-label="Your email"><button class="btn btn-hot" type="submit">Join the waitlist <span class="arr">→</span></button></div>
-            <div class="wl-opts"><select name="audience" aria-label="I am"><option value="raver">I'm a raver</option><option value="dj">I'm a DJ / artist</option><option value="organiser">I'm an organiser / club</option></select></div>
-            <label class="wl-consent"><input type="checkbox" name="consent" required> <span>Email me when NOCTURN opens. Nothing else, unsubscribe anytime.</span></label>
-            <p class="wl-msg" role="status" aria-live="polite"></p>
-          </form>
   </div>
 </section>
 </main>
