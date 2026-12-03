@@ -193,6 +193,29 @@ a { color: inherit; }
 .story-card .gone { font-family: var(--led); font-weight: 900; font-size: 24px; color: var(--bone); line-height: 1; animation: fade 6s linear infinite; }
 .story-card small { position: absolute; top: 12px; right: 12px; font-family: var(--led); font-weight: 900; font-size: 11px; color: var(--accent); }
 @keyframes fade { 0%,60% { opacity: 1; filter: none; } 92%,100% { opacity: .08; filter: blur(6px); } }
+/* photos inside the problem cards, same red duotone as the section photos */
+.duo { position: relative; overflow: hidden; isolation: isolate; background: #000; }
+.duo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(1.8) contrast(1.35); z-index: -2; }
+.duo::before { content: ""; position: absolute; inset: 0; background: var(--accent); mix-blend-mode: multiply; z-index: -1; }
+.story-card { aspect-ratio: 4 / 4.2; background: #000; align-items: flex-end; }
+.story-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.55), transparent 35%, transparent 55%, rgba(0,0,0,.8)); }
+.story-who { position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--bone); }
+.story-who i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--accent); background: #000; }
+.story-who em { font-style: normal; color: var(--sand); font-weight: 500; }
+.story-card small { top: 44px; left: 12px; right: auto; }
+.story-card .gone { font-size: 20px; line-height: 1.1; }
+.site { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0d0c0b; }
+.site-bar { display: flex; align-items: center; gap: 5px; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.site-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(239,235,228,.22); }
+.site-bar span { margin-left: 6px; font-family: var(--led); font-weight: 600; font-size: 11px; color: var(--ash); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-hero { aspect-ratio: 16 / 8; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px 12px; }
+.site-hero b { font-stretch: 75%; font-weight: 700; font-size: 30px; line-height: .9; color: var(--bone); }
+.site-hero small { font-family: var(--led); font-weight: 900; font-size: 10.5px; color: var(--bone); background: var(--accent); align-self: flex-start; padding: 1px 5px; margin-top: 4px; color: #000; }
+.frag .site + .tabs span:nth-child(2) { display: none; }
+.chat span.pic { padding: 0; width: 62%; aspect-ratio: 4 / 3; border-radius: 16px 16px 16px 4px; display: flex; align-items: flex-end; }
+.chat span.pic img { filter: grayscale(1) brightness(2.6) contrast(1.25) blur(2px); transform: scale(1.08); object-position: 50% 35%; }
+.chat span.pic small { margin: 8px; font-family: var(--led); font-weight: 900; font-size: 10px; color: var(--bone); background: rgba(0,0,0,.6); padding: 2px 6px; border-radius: 6px; }
+.poster-img { display: block; aspect-ratio: 16 / 9; margin: -16px -14px 6px; border-radius: 4px 4px 0 0; }
 /* 2 · one site per club */
 .tabs { display: flex; flex-direction: column; gap: 6px; }
 .tabs span { font-family: var(--led); font-weight: 600; font-size: 13px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); color: var(--ash); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -438,7 +461,9 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <span class="k">INSTAGRAM STORIES</span>
         <div class="story" aria-hidden="true">
           <div class="story-bars"><i></i><i></i><i></i></div>
-          <div class="story-card"><small>● 23H AGO</small><span class="gone">SAT · SECRET LOCATION</span></div>
+          <div class="story-card duo"><img src="photos/card-booth-lasers.jpg?v=7e38eb44" alt="" loading="lazy" decoding="async">
+            <span class="story-who"><i></i>warehouse.collective <em>23h</em></span>
+            <small>● EXPIRES IN 12 MIN</small><span class="gone">SAT · SECRET LOCATION<br>DM FOR ADDRESS</span></div>
         </div>
         <h3 class="cond">Gone in 24&nbsp;h.</h3>
         <p>The line-up was in a story. The story expired. So did your plan.</p>
@@ -446,8 +471,11 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
 
       <article class="frag rv">
         <span class="k">CLUB WEBSITES</span>
+        <div class="site" aria-hidden="true">
+          <div class="site-bar"><i></i><i></i><i></i><span>club-one.de/programm</span></div>
+          <div class="site-hero duo"><img src="photos/card-club-bars.jpg?v=248d9f63" alt="" loading="lazy" decoding="async"><b>PROGRAMM</b><small>LAST UPDATE · MARCH</small></div>
+        </div>
         <div class="tabs" aria-hidden="true">
-          <span>club-one.de/programm</span>
           <span>club-two.be/agenda</span>
           <span>club-three.fr/events</span>
           <span>…and the next tab, and the next</span>
@@ -460,6 +488,7 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <span class="k">GROUP CHATS</span>
         <div class="chat" aria-hidden="true">
           <span>anyone know where the after is??</span>
+          <span class="pic duo"><img src="photos/card-crowd-hands.jpg?v=469eb262" alt="" loading="lazy" decoding="async"><small>FLYER.JPG · BLURRY</small></span>
           <span>someone said warehouse near the canal</span>
           <span class="me">address??</span>
           <span class="typing">• • •</span>
@@ -471,6 +500,7 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
       <article class="frag rv">
         <span class="k">THE POSTER</span>
         <div class="poster" aria-hidden="true">
+          <span class="poster-img duo"><img src="photos/card-floor-haze.jpg?v=ccc588f2" alt="" loading="lazy" decoding="async"></span>
           <span class="head">HEADLINER</span>
           <span class="tiny">+ support from six local selectors you will never hear about, set in type this small, under a <b>rising DJ</b> who deserved the night</span>
         </div>
