@@ -372,6 +372,9 @@ table.vs { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 
 .crew-list b { display: block; font-stretch: 75%; font-weight: 700; text-transform: uppercase; font-size: clamp(26px, 2.6vw, 34px); line-height: .95; margin-bottom: 6px; }
 .crew-list p { margin: 0; color: var(--sand); font-size: 15.5px; }
 .crew .never { margin-top: 28px; }
+.crew-grid { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 900px) { .crew-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; } .crew-grid .crew-list { grid-template-columns: 1fr; } }
+.crew-video video { display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 4 / 5; border-radius: 22px; border: 1px solid var(--line); background: #000; box-shadow: 0 30px 90px rgba(0,0,0,.7), 0 0 70px rgba(255,59,31,.18); }
 
 /* faq */
 
@@ -621,12 +624,15 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
       <h2 id="crew-title" class="h2 cond">No crowd,<br>no <span class="acc">map.</span></h2>
       <p class="lede">NOCTURN doesn't work without you. The map is only as good as the people who build it: ravers, selectors, organisers. It belongs to the floor, not to an algorithm.</p>
     </div>
+    <div class="crew-grid">
+    <div class="crew-video rv"><video src="video/community-45.mp4" poster="video/community-45.jpg" width="720" height="900" muted loop playsinline autoplay preload="metadata" aria-label="Animation: a flyer is dropped and checked by a person, ravers say I'm in, a selector becomes Rising, the map grows. Demo night and demo selector."></video></div>
     <ol class="crew-list rv">
       <li><span class="n">01</span><div><b>You put the nights on the map.</b><p>Snap a flyer, paste a link. A person checks it, and the map grows one night at a time.</p></div></li>
       <li><span class="n">02</span><div><b>You decide who rises.</b><p>The ravers who say "I'm in" make a selector RISING. Not followers, not ads.</p></div></li>
       <li><span class="n">03</span><div><b>You choose the next city.</b><p>Tell us where you dance. The waitlist decides where the map opens next.</p></div></li>
       <li><span class="n">04</span><div><b>Never for sale.</b><p>Free for ravers, always. Paying never buys a place on the map or in a ranking.</p></div></li>
     </ol>
+    </div>
     <div class="never rv"><a class="btn btn-hot" href="#join-form">Build it with us <span class="arr">→</span></a></div>
   </div>
 </section>
@@ -962,5 +968,6 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
   else requestAnimationFrame(ffr);
 })();
 </script>
+<script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.crew-video video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });</script>
 </body>
 </html>
