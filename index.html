@@ -347,7 +347,7 @@ table.vs { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 
 .btn-ink:hover { background: var(--accent); color: var(--black); }
 .door-stub .foot { font-family: var(--led); font-weight: 900; font-size: 11px; letter-spacing: .06em; text-align: center; color: var(--mute); }
 
-/* shortened page: 4 small features, DJ points in a row, compact doors */
+/* shortened page: 4 small features, DJ points in a row (doors are full tickets again, owner 03/12) */
 .mini-feats { list-style: none; margin: 0; padding: clamp(40px, 6vw, 72px) 0 0; display: grid; gap: 12px; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
 @media (min-width: 700px) { .mini-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .mini-feats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -359,8 +359,6 @@ table.vs { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 
 .dj-row .dj-points { display: grid; grid-template-columns: 1fr; gap: 12px; border-top: 0; }
 @media (min-width: 900px) { .dj-row .dj-points { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .dj-row .dj-points li { grid-template-columns: 1fr; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: rgba(0,0,0,.55); }
-.join .doors .door-top { gap: 10px; padding: 22px 22px 20px; }
-.join .doors .door h3 { font-size: clamp(30px, 3vw, 40px); }
 .join .bigluna { display: block; margin-bottom: 8px; }
 .join .bigluna svg { width: 72px; height: auto; }
 
@@ -680,9 +678,16 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <div class="door-top">
         <span class="who">RAVERS</span>
         <h3 class="cond">Find the rave tonight.</h3>
+        <ul>
+          <li>Every night of the scene on one live map</li>
+          <li>Hear the rising DJs before the posters</li>
+          <li>Phone down mode and your night the morning after</li>
+          <li>Free for ravers. Always.</li>
+        </ul>
         </div>
         <div class="door-stub">
           <div class="admit"><span>ADMIT ONE</span><span>WAITLIST · RAVERS</span></div>
+          <div class="bar" aria-hidden="true"></div>
         <a class="btn btn-hot" href="#join-form" data-aud="raver">Join as a raver <span class="arr">→</span></a>
         <a class="foot" href="https://tally.so/r/X5592Y" target="_blank" rel="noopener">TELL US MORE · 2 MIN SURVEY ↗</a>
         </div>
@@ -691,9 +696,16 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <div class="door-top">
         <span class="who">DJS &amp; ARTISTS</span>
         <h3 class="cond">Get heard on your real crowd.</h3>
+        <ul>
+          <li>Claim the profile built from your line-ups</li>
+          <li>Answer track ID requests once, for everyone</li>
+          <li>Export your crowd proof for bookers</li>
+          <li>Free. Paying never moves you up a list.</li>
+        </ul>
         </div>
         <div class="door-stub">
           <div class="admit"><span>ADMIT ONE</span><span>WAITLIST · DJS</span></div>
+          <div class="bar" aria-hidden="true"></div>
         <a class="btn btn-ink" href="#join-form" data-aud="dj">Join as a DJ <span class="arr">→</span></a>
         <a class="foot" href="https://tally.so/r/Z99WWz" target="_blank" rel="noopener">TELL US MORE · 2 MIN SURVEY ↗</a>
         </div>
@@ -702,9 +714,16 @@ footer small { font-family: var(--led); font-weight: 900; font-size: 11px; lette
         <div class="door-top">
         <span class="who">ORGANISERS · CLUBS · COLLECTIVES</span>
         <h3 class="cond">Put your nights on the map.</h3>
+        <ul>
+          <li>Be on the map for free</li>
+          <li>Drop your rave: flyer, link or by hand</li>
+          <li>Claim your club page</li>
+          <li>Every night shows you as the source</li>
+        </ul>
         </div>
         <div class="door-stub">
           <div class="admit"><span>ADMIT ONE</span><span>WAITLIST · ORGANISERS</span></div>
+          <div class="bar" aria-hidden="true"></div>
         <a class="btn btn-ink" href="#join-form" data-aud="organiser">Join as an organiser <span class="arr">→</span></a>
         <a class="foot" href="https://tally.so/r/Z99WAa" target="_blank" rel="noopener">TELL US MORE · 2 MIN SURVEY ↗</a>
         </div>
