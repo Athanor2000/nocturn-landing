@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@600;900&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
 <style>
-/* Admin: one screen, sign in then the waitlist as a table. Same tokens as the landing. */
+/* Admin: sign in, then two tabs: the waitlist (a table) and feedback from the app (cards to triage). Same tokens as the landing. */
 :root { --black:#000; --night:#0B0A09; --bone:#EFEBE4; --sand:#C9C3B8; --ash:#9E978C; --line:rgba(239,235,228,.12); --accent:#FF3B1F;
   --sans:'Instrument Sans','Helvetica Neue',Arial,sans-serif; --led:'Doto','Courier New',monospace; color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -43,6 +43,34 @@ td.t { font: 600 13px var(--led); color: var(--sand); font-variant-numeric: tabu
 .pill.organiser { border-color: rgba(239,235,228,.45); }
 .empty { padding: 30px; text-align: center; color: var(--ash); }
 [hidden] { display: none !important; }
+/* tabs */
+.tabs { display: flex; gap: 8px; margin: 0 0 22px; }
+.tab { height: 40px; padding: 0 18px; background: transparent; color: var(--sand); border: 1px solid var(--line); font-size: 16px; display: inline-flex; align-items: center; gap: 8px; }
+.tab[aria-selected="true"] { background: var(--bone); color: #000; border-color: var(--bone); }
+.tab .n { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #000; font: 900 12px/22px var(--led); text-align: center; }
+/* feedback cards */
+.fb { display: grid; gap: 10px; }
+.fbc { border: 1px solid var(--line); border-radius: 18px; background: var(--night); padding: 16px 18px; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr) auto; }
+.fbc.new { border-color: rgba(255,59,31,.55); box-shadow: inset 3px 0 0 var(--accent); }
+.fbc .head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; grid-column: 1 / -1; }
+.fbc .msgtxt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.45; color: var(--bone); grid-column: 1; }
+.fbc .meta { grid-column: 1; align-self: end; font: 600 12px var(--led); letter-spacing: .04em; color: var(--ash); text-transform: uppercase; overflow-wrap: anywhere; }
+.fbc .shot { grid-column: 2; grid-row: 2 / span 2; width: 96px; height: 170px; border-radius: 12px; border: 1px solid var(--line); object-fit: cover; background: #000; cursor: zoom-in; }
+.fbc .act { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fbc .act select { height: 34px; font-size: 13px; padding: 0 10px; }
+.fbc textarea { flex: 1; min-width: 220px; min-height: 34px; height: 34px; resize: vertical; padding: 7px 12px; border-radius: 12px; border: 1px solid var(--line); background: #000; color: var(--bone); font: 500 14px var(--sans); }
+.fbc textarea:focus { height: 80px; }
+.pill.idea { border-color: rgba(239,235,228,.5); }
+.pill.bug { border-color: var(--accent); color: var(--accent); }
+.pill.love { border-color: rgba(255,59,31,.5); color: #FF8A73; }
+.pill.st-new { background: var(--accent); color: #000; border-color: var(--accent); }
+.pill.st-planned { border-color: var(--bone); }
+.pill.st-done { background: var(--bone); color: #000; border-color: var(--bone); }
+.pill.st-declined { color: var(--ash); }
+.stars { color: var(--accent); letter-spacing: 2px; }
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.92); display: grid; place-items: center; padding: 24px; cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 100%; border-radius: 16px; }
+@media (max-width: 560px) { .fbc { grid-template-columns: 1fr; } .fbc .meta { grid-column: 1; } .fbc .shot { grid-column: 1; grid-row: auto; width: 120px; height: 210px; } h1 { font-size: 44px; } }
 </style>
 </head>
 <body>
@@ -71,6 +99,11 @@ td.t { font: 600 13px var(--led); color: var(--sand); font-variant-numeric: tabu
     </form>
   </section>
 
+  <nav class="tabs" id="tabs" role="tablist" hidden>
+    <button class="tab" role="tab" id="tabWl" aria-selected="true" aria-controls="app" type="button">Waitlist</button>
+    <button class="tab" role="tab" id="tabFb" aria-selected="false" aria-controls="fbv" type="button">Feedback <span class="n" id="fbNew" hidden></span></button>
+  </nav>
+
   <section id="app" hidden>
     <h1>Waitlist</h1>
     <p class="led" id="who"></p>
@@ -84,7 +117,24 @@ td.t { font: 600 13px var(--led); color: var(--sand); font-variant-numeric: tabu
     <div class="scroll"><table><thead><tr><th>Signed up</th><th>Email</th><th>Who</th><th>City</th><th>From</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
     <p class="msg" id="appMsg" role="status" aria-live="polite"></p>
   </section>
+
+  <section id="fbv" hidden>
+    <h1>Feedback</h1>
+    <p class="led">What people tell us from the app. Mark it, plan it, build it.</p>
+    <div class="stats" id="fbStats"></div>
+    <div class="tools">
+      <input type="search" id="fq" placeholder="Search the messages, a screen, a note" aria-label="Search feedback">
+      <select id="fkind" aria-label="Filter by type"><option value="">Every type</option><option value="idea">Ideas</option><option value="bug">Bugs</option><option value="love">Love</option><option value="other">Other</option></select>
+      <select id="fstatus" aria-label="Filter by status"><option value="open">Open (new, seen, planned)</option><option value="">Every status</option><option value="new">New</option><option value="seen">Seen</option><option value="planned">Planned</option><option value="done">Done</option><option value="declined">Declined</option></select>
+      <select id="fsource" aria-label="Filter by where it came from"><option value="">From anywhere</option><option value="profile">Profile button</option><option value="shake">Shake</option><option value="luna">Luna</option><option value="prompt">Pop-up</option><option value="site">Site</option><option value="other">Other</option></select>
+      <button class="ghost" id="fcsv" type="button">Export CSV</button>
+      <button class="ghost" id="freload" type="button">Refresh</button>
+    </div>
+    <div class="fb" id="fbList"></div>
+    <p class="msg" id="fbMsg" role="status" aria-live="polite"></p>
+  </section>
 </div>
+<div class="lightbox" id="lb" hidden><img id="lbImg" alt="Screenshot sent with the feedback"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -101,8 +151,11 @@ td.t { font: 600 13px var(--led); color: var(--sand); font-variant-numeric: tabu
     const { data: { session } } = await sb.auth.getSession();
     if (session && needPw) { $('login').hidden = true; $('app').hidden = true; $('setpw').hidden = false; return; }
     $('setpw').hidden = true;
-    $('login').hidden = !!session; $('app').hidden = !session; $('out').hidden = !session;
-    if (session) { $('who').textContent = 'Signed in as ' + session.user.email; await load(); }
+    $('login').hidden = !!session; $('out').hidden = !session; $('tabs').hidden = !session;
+    if (!session) { $('app').hidden = true; $('fbv').hidden = true; return; }
+    $('who').textContent = 'Signed in as ' + session.user.email;
+    tab(location.hash === '#feedback' ? 'fb' : 'wl');
+    await Promise.all([load(), loadFb()]);
   }
 
   async function load() {
@@ -159,8 +212,125 @@ td.t { font: 600 13px var(--led); color: var(--sand); font-variant-numeric: tabu
     if (error) { $('pwMsg').textContent = error.message; $('pwMsg').classList.add('err'); return; }
     $('pw1').value = $('pw2').value = ''; needPw = false; history.replaceState(null, '', location.pathname); show();
   });
-  $('out').addEventListener('click', async () => { await sb.auth.signOut(); all = []; show(); });
+  $('out').addEventListener('click', async () => { await sb.auth.signOut(); all = []; fb = []; show(); });
   $('q').addEventListener('input', render); $('aud').addEventListener('change', render); $('reload').addEventListener('click', load);
+
+  // ---- tabs
+  function tab(which) {
+    const fb = which === 'fb';
+    $('app').hidden = fb; $('fbv').hidden = !fb;
+    $('tabWl').setAttribute('aria-selected', String(!fb)); $('tabFb').setAttribute('aria-selected', String(fb));
+    history.replaceState(null, '', fb ? '#feedback' : location.pathname);
+  }
+  $('tabWl').addEventListener('click', () => tab('wl'));
+  $('tabFb').addEventListener('click', () => tab('fb'));
+
+  // ---- feedback from the app (table app_feedback, written by submit_feedback() in the app)
+  const KIND = { idea: 'Idea', bug: 'Bug', love: 'Love', other: 'Other' };
+  const STATUS = { new: 'New', seen: 'Seen', planned: 'Planned', done: 'Done', declined: 'Declined' };
+  const SOURCE = { profile: 'Profile button', shake: 'Shake', luna: 'Luna', prompt: 'Pop-up', site: 'Site', other: 'Other' };
+  let fb = [], fbConfirm = null; const shots = {};
+
+  async function loadFb() {
+    $('fbMsg').textContent = 'Loading…'; $('fbMsg').classList.remove('err');
+    const { data, error } = await sb.from('app_feedback')
+      .select('id,user_id,kind,message,source,screen,audience,rating,screenshot_path,app_version,platform,device,context,status,admin_note,status_changed_at,created_at')
+      .order('created_at', { ascending: false }).limit(5000);
+    if (error) { $('fbMsg').textContent = 'Could not read the feedback: ' + error.message; $('fbMsg').classList.add('err'); fb = []; renderFb(); return; }
+    fb = data || [];
+    $('fbMsg').textContent = fb.length ? '' : 'No feedback yet. It arrives here as soon as the app sends it.';
+    renderFb();
+  }
+
+  function fbRows() {
+    const q = $('fq').value.trim().toLowerCase(), k = $('fkind').value, st = $('fstatus').value, so = $('fsource').value;
+    return fb.filter((r) => (!k || r.kind === k) && (!so || r.source === so)
+      && (st === '' || (st === 'open' ? ['new', 'seen', 'planned'].includes(r.status) : r.status === st))
+      && (!q || [r.message, r.screen, r.admin_note, r.device].some((v) => (v || '').toLowerCase().includes(q))));
+  }
+
+  function renderFb() {
+    const c = (f) => fb.filter(f).length, open = (r) => ['new', 'seen', 'planned'].includes(r.status);
+    const fresh = c((r) => r.status === 'new');
+    $('fbNew').hidden = !fresh; $('fbNew').textContent = fresh;
+    $('fbStats').innerHTML = [['New', fresh, 'hot'], ['Open ideas', c((r) => r.kind === 'idea' && open(r))], ['Open bugs', c((r) => r.kind === 'bug' && open(r))],
+      ['Love', c((r) => r.kind === 'love')], ['Built', c((r) => r.status === 'done')], ['Last 7 days', c((r) => Date.now() - new Date(r.created_at) < 6048e5)]]
+      .map(([l, v, cl]) => `<div class="stat ${cl || ''}"><b>${v}</b><span class="led">${l}</span></div>`).join('');
+    const rows = fbRows();
+    $('fbList').innerHTML = rows.length ? rows.map((r) => {
+      const meta = [r.screen && 'Screen ' + r.screen, SOURCE[r.source] || r.source, r.audience,
+        r.platform && (r.platform + (r.app_version ? ' ' + r.app_version : '')), r.device, 'User ' + String(r.user_id || 'deleted').slice(0, 8)].filter(Boolean).map(esc).join(' · ');
+      return `<article class="fbc ${r.status === 'new' ? 'new' : ''}" data-id="${r.id}">
+        <div class="head"><span class="pill ${esc(r.kind)}">${esc(KIND[r.kind] || r.kind)}</span><span class="pill st-${esc(r.status)}">${esc(STATUS[r.status] || r.status)}</span>
+          ${r.rating ? `<span class="stars" aria-label="${r.rating} out of 5">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>` : ''}<span class="led">${fmt(r.created_at)}</span></div>
+        <div class="msgtxt">${esc(r.message)}</div>
+        ${r.screenshot_path ? `<img class="shot" data-shot="${esc(r.screenshot_path)}" alt="Screenshot sent with this feedback">` : ''}
+        <div class="meta">${meta}</div>
+        <div class="act">
+          <select data-status aria-label="Status">${Object.entries(STATUS).map(([v, l]) => `<option value="${v}" ${v === r.status ? 'selected' : ''}>${l}</option>`).join('')}</select>
+          <textarea data-note placeholder="Private note (only admins see it)" aria-label="Private note" maxlength="2000">${esc(r.admin_note || '')}</textarea>
+          ${fbConfirm === r.id ? `<button class="mini" data-fdel>Confirm delete</button> <button class="ghost mini" data-fcancel>Cancel</button>` : `<button class="ghost mini" data-fask>Delete</button>`}
+        </div></article>`;
+    }).join('') : '<p class="empty card">No feedback matches.</p>';
+    loadShots();
+  }
+
+  // screenshots live in the private bucket feedback-shots: short-lived signed links, made once per page view
+  async function loadShots() {
+    const imgs = [...document.querySelectorAll('img[data-shot]')];
+    const need = [...new Set(imgs.map((i) => i.dataset.shot).filter((p) => !shots[p]))];
+    if (need.length) {
+      const { data } = await sb.storage.from('feedback-shots').createSignedUrls(need, 3600);
+      (data || []).forEach((d) => { if (d.signedUrl) shots[d.path] = d.signedUrl; });
+    }
+    imgs.forEach((i) => { if (shots[i.dataset.shot]) i.src = shots[i.dataset.shot]; });
+  }
+
+  async function saveFb(id, patch) {
+    const { error } = await sb.from('app_feedback').update(patch).eq('id', id);
+    if (error) { $('fbMsg').textContent = 'Could not save: ' + error.message; $('fbMsg').classList.add('err'); return false; }
+    Object.assign(fb.find((r) => r.id === id) || {}, patch); $('fbMsg').classList.remove('err'); $('fbMsg').textContent = 'Saved.';
+    return true;
+  }
+
+  $('fbList').addEventListener('change', async (e) => {
+    const card = e.target.closest('[data-id]'); if (!card) return;
+    if ('status' in e.target.dataset && await saveFb(card.dataset.id, { status: e.target.value })) renderFb();
+    if ('note' in e.target.dataset) await saveFb(card.dataset.id, { admin_note: e.target.value.trim() || null });
+  });
+  $('fbList').addEventListener('click', async (e) => {
+    const shot = e.target.closest('img[data-shot]');
+    if (shot && shot.src) { $('lbImg').src = shot.src; $('lb').hidden = false; return; }
+    const b = e.target.closest('button'), card = e.target.closest('[data-id]'); if (!b || !card) return;
+    const id = card.dataset.id;
+    if ('fask' in b.dataset) { fbConfirm = id; renderFb(); return; }
+    if ('fcancel' in b.dataset) { fbConfirm = null; renderFb(); return; }
+    if ('fdel' in b.dataset) {
+      const row = fb.find((r) => r.id === id);
+      const { error } = await sb.from('app_feedback').delete().eq('id', id);
+      fbConfirm = null;
+      if (error) { $('fbMsg').textContent = 'Delete failed: ' + error.message; $('fbMsg').classList.add('err'); renderFb(); return; }
+      if (row && row.screenshot_path) await sb.storage.from('feedback-shots').remove([row.screenshot_path]);
+      fb = fb.filter((r) => r.id !== id); renderFb(); $('fbMsg').textContent = 'Deleted.';
+    }
+  });
+  // opening a new one marks it seen
+  $('fbList').addEventListener('focusin', async (e) => {
+    const card = e.target.closest('[data-id]'); if (!card) return;
+    const r = fb.find((x) => x.id === card.dataset.id);
+    if (r && r.status === 'new' && !('status' in e.target.dataset) && await saveFb(r.id, { status: 'seen' })) { card.classList.remove('new'); const p = card.querySelector('.pill.st-new'); if (p) { p.className = 'pill st-seen'; p.textContent = 'Seen'; } card.querySelector('[data-status]').value = 'seen'; const fresh = fb.filter((x) => x.status === 'new').length; $('fbNew').hidden = !fresh; $('fbNew').textContent = fresh; }
+  });
+  $('lb').addEventListener('click', () => { $('lb').hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('lb').hidden = true; });
+  $('fcsv').addEventListener('click', () => {
+    const cols = ['created_at', 'kind', 'status', 'message', 'source', 'screen', 'audience', 'rating', 'platform', 'app_version', 'device', 'admin_note', 'user_id'];
+    const csv = [cols].concat(fbRows().map((r) => cols.map((k) => r[k] ?? ''))).map((l) => l.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'nocturn-feedback-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); URL.revokeObjectURL(a.href);
+  });
+  ['fq'].forEach((id) => $(id).addEventListener('input', renderFb));
+  ['fkind', 'fstatus', 'fsource'].forEach((id) => $(id).addEventListener('change', renderFb));
+  $('freload').addEventListener('click', loadFb);
   show();
 })();
 </script>
